@@ -48,7 +48,7 @@ export default function Home() {
         <Tap label={t('myProfile')} onPress={() => router.push('/profile')} style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: C.white, borderWidth: 4, borderColor: V.gold, alignItems: 'center', justifyContent: 'center' }}>
           <Emoji size={32}>{child.avatar}</Emoji>
         </Tap>
-        <Txt heading size={24} lines={1} style={{ flex: 1 }}>{t('hello', { name: child.nickname })}</Txt>
+        <Txt heading size={21} lines={2} style={{ flex: 1 }}>{t('hello', { name: child.nickname })}</Txt>
         <Tap label={`${t('stars')} ${stars}`} onPress={() => router.push('/rewards')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: C.white, borderRadius: 26, paddingHorizontal: 12, minHeight: 50, borderWidth: 3, borderColor: V.gold }}>
           <Star size={28} /><Txt size={22}>{toDigits(stars, uiLang)}</Txt>
         </Tap>

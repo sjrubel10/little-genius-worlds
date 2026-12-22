@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { QuestionRunner } from '../../src/components/learn';
-import { PinPad } from '../../src/components/PinPad';
+import { ParentGate } from '../../src/components/ParentGate';
 import { Button, Screen, Txt } from '../../src/components/ui';
 import type { Question } from '../../src/core/questions';
 import i18n from '../../src/localization';
@@ -34,15 +34,25 @@ test('switching the interface to Arabic mirrors the page and translates it at on
   expect(JSON.stringify(view.toJSON())).toContain('"direction":"rtl"');
 });
 
-test('PIN pad hands over four digits, and delete works', async () => {
+test('numbers inside sentences use the language\'s own digits', async () => {
+  await setLang('bn');
+  expect(i18n.t('level', { n: 12 })).toContain('১২');
+  await setLang('ar');
+  expect(i18n.t('level', { n: 3 })).toContain('٣');
   await setLang('en');
-  const onPin = jest.fn();
-  await render(<PinPad label="PIN" onPin={onPin} />);
-  for (const k of ['1', '9', 'Undo', '2', '3']) await fireEvent.press(screen.getByRole('button', { name: k }));
-  expect(onPin).not.toHaveBeenCalled();
-  expect(screen.getByLabelText('PIN 3/4')).toBeTruthy();
-  await fireEvent.press(screen.getByRole('button', { name: '4' }));
-  expect(onPin).toHaveBeenCalledWith('1234');
+  expect(i18n.t('level', { n: 3 })).toContain('3');
+  expect(i18n.t('hello', { name: 'Mia 2' })).toContain('Mia 2');
+});
+
+test('the grown-up gate ignores a tap and opens on a long hold', async () => {
+  await setLang('en');
+  useApp.setState({ gateOpen: false });
+  await render(<SafeAreaProvider initialMetrics={metrics}><ParentGate /></SafeAreaProvider>);
+  const lock = screen.getByRole('button', { name: 'Hold the lock for 2 seconds to open' });
+  await fireEvent.press(lock);
+  expect(useApp.getState().gateOpen).toBe(false);
+  await fireEvent(lock, 'longPress');
+  expect(useApp.getState().gateOpen).toBe(true);
 });
 
 test('a quiz lets the child try again and scores the mistakes', async () => {

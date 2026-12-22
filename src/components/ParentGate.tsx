@@ -1,62 +1,37 @@
-import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import { C } from '../constants/theme';
-import { confirmPassword } from '../services/firebase';
-import { pin } from '../services/storage/pin';
 import { useApp } from '../stores/app';
-import { PinPad } from './PinPad';
-import { Button, Card, Confirm, Dialog, Field, Screen, Txt } from './ui';
+import { Icon } from './Art';
+import { Card, Screen, Txt } from './ui';
 
+const HOLD_MS = 2000;
+
+/**
+ * No PIN: a grown-up opens the parent area by holding the lock for two seconds.
+ * A quick tap from a small child does nothing, so settings and "erase everything" are not opened by accident.
+ */
 export function ParentGate() {
   const { t } = useTranslation();
-  const user = useApp((s) => s.cloudUser);
-  const eraseAll = useApp((s) => s.eraseAll);
-  const [error, setError] = useState<string | null>(null);
-  const [wait, setWait] = useState(0);
-  const [forgot, setForgot] = useState(false);
-  const [erase, setErase] = useState(false);
-  const [password, setPassword] = useState('');
-  const [verified, setVerified] = useState(false);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (!wait) return;
-    const id = setTimeout(() => setWait(wait - 1), 1000);
-    return () => clearTimeout(id);
-  }, [wait]);
-
-  const onPin = async (value: string) => {
-    const r = await pin.check(value);
-    if (r.ok) return useApp.setState({ gateOpen: true });
-    setWait(r.waitSeconds);
-    setError(t('pinWrong'));
-  };
-  const verify = async () => {
-    setBusy(true);
-    try { await confirmPassword(password); setVerified(true); setError(null); } catch { setError(t('authFailed')); }
-    setBusy(false);
-  };
-  if (verified)
-    return <Screen title={t('newPin')}><PinPad label={t('newPin')} onPin={(p) => void pin.save(p).then(() => useApp.setState({ gateOpen: true }))} /></Screen>;
+  const [fill] = useState(() => new Animated.Value(0));
+  const open = () => useApp.setState({ gateOpen: true });
+  const start = () => Animated.timing(fill, { toValue: 1, duration: HOLD_MS, easing: Easing.linear, useNativeDriver: false }).start();
+  const stop = () => { fill.stopAnimation(); Animated.timing(fill, { toValue: 0, duration: 200, useNativeDriver: false }).start(); };
   return (
     <Screen title={t('parentGate')} color={C.lilac}>
-      <Card style={{ gap: 12 }}>
-        <PinPad label={t('enterPin')} disabled={wait > 0} error={wait ? t('pinLocked', { s: wait }) : error} onPin={(p) => void onPin(p)} />
-        <Button kind="soft" title={t('forgotPin')} onPress={() => setForgot(true)} />
+      <Card style={{ gap: 16, alignItems: 'center' }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('holdToOpen')} onPressIn={start} onPressOut={stop}
+          delayLongPress={HOLD_MS} onLongPress={open}
+          // Screen readers cannot hold; a double tap with the reader on is already a deliberate act.
+          accessibilityActions={[{ name: 'activate' }]} onAccessibilityAction={open}
+          style={{ width: 150, height: 150, borderRadius: 75, backgroundColor: C.purple, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.purpleDark,
+            height: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }} />
+          <View pointerEvents="none"><Icon name="🔒" size={64} color={C.white} /></View>
+        </Pressable>
+        <Txt body center size={17}>{t('holdToOpen')}</Txt>
       </Card>
-      <Dialog visible={forgot && !erase} title={t('forgotPin')} onClose={() => setForgot(false)}>
-        <Txt body size={15}>{t('forgotPinBody')}</Txt>
-        {user ? (
-          <>
-            <Field label={t('password')} secureTextEntry value={password} onChangeText={setPassword} error={error} autoCapitalize="none" />
-            <Button title={t('newPin')} busy={busy} disabled={!password} onPress={() => void verify()} />
-          </>
-        ) : null}
-        <Button kind="danger" title={t('eraseAll')} onPress={() => setErase(true)} />
-        <Button kind="soft" title={t('cancel')} onPress={() => setForgot(false)} />
-      </Dialog>
-      <Confirm visible={erase} title={t('eraseAll')} body={t('eraseConfirm')} onNo={() => setErase(false)}
-        onYes={() => void eraseAll().then(() => router.replace('/'))} />
     </Screen>
   );
 }

@@ -4,7 +4,7 @@ import { ChildForm } from '../../src/components/ChildForm';
 import { Screen } from '../../src/components/ui';
 import { useApp } from '../../src/stores/app';
 
-/** First profile only. Further children are added from the PIN-protected parent area. */
+/** First profile only. Further children are added from the grown-up parent area. */
 export default function CreateChild() {
   const { t } = useTranslation();
   const { parentReady, select, any } = { parentReady: useApp((s) => s.parentReady), select: useApp((s) => s.selectChild), any: useApp((s) => s.children.length > 0 && s.child !== null) };

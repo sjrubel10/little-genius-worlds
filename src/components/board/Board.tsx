@@ -1,2 +1,2 @@
-export { default as Board } from './SkiaBoard';
-export type { BoardProps } from './SkiaBoard';
+export { default as Board } from './SvgBoard';
+export type { BoardProps } from './SvgBoard';

@@ -7,7 +7,6 @@ import { audioPrefs, hush, initAudio, onVoiceMissing, play } from '../services/a
 import { DownloadManager } from '../services/downloads/manager';
 import { packFiles } from '../services/downloads/files';
 import { cloudConfigured, gatewayFor, logoutParent, watchParent } from '../services/firebase';
-import { pin } from '../services/storage/pin';
 import { SyncEngine } from '../services/sync/engine';
 import { LANGS, type Child, type Lang } from '../types';
 
@@ -36,7 +35,7 @@ interface AppState {
   boot(): Promise<void>;
   setUiLang(l: Lang): Promise<void>;
   setPref(key: 'effects' | 'voice' | 'reduceMotion', on: boolean): Promise<void>;
-  finishParentSetup(newPin: string): Promise<void>;
+  finishParentSetup(): Promise<void>;
   saveChild(input: ChildInput, id?: string): Promise<Child>;
   selectChild(id: string | null): Promise<void>;
   setLearningLang(l: Lang): Promise<void>;
@@ -82,7 +81,7 @@ export const useApp = create<AppState>((set, get) => {
         await i18n.changeLanguage(uiLang);
         set({
           uiLang, languageChosen: lang !== null, effects: effects !== '0', voice: voice !== '0', reduceMotion: motion === '1',
-          parentReady: (await pin.exists()) && (await repo.setting('consent')) !== null,
+          parentReady: (await repo.setting('consent')) !== null,
         });
         await loadChildren();
         initAudio();
@@ -111,8 +110,7 @@ export const useApp = create<AppState>((set, get) => {
       set({ [key]: on } as Pick<AppState, typeof key>);
       await getRepo().setSetting(key, on ? '1' : '0');
     },
-    async finishParentSetup(newPin) {
-      await pin.save(newPin);
+    async finishParentSetup() {
       await getRepo().setSetting('consent', JSON.stringify({ version: 1, at: Date.now() }));
       set({ parentReady: true });
     },
@@ -146,7 +144,6 @@ export const useApp = create<AppState>((set, get) => {
       if (get().cloudUser) await logoutParent();
       engine = null;
       await getRepo().eraseEverything();
-      await pin.clear();
       await downloads().load();
       set({ children: [], child: null, parentReady: false, languageChosen: false, gateOpen: false, stars: 0, limitMinutes: 0 });
     },

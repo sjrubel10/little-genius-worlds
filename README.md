@@ -35,7 +35,7 @@ Without this step the app says the cloud is not set up, and everything else work
 
 | Command | What it covers |
 | --- | --- |
-| `npm run test:core` | Database and migrations, sync, downloads, content, questions, games, tracing, PIN |
+| `npm run test:core` | Database and migrations, sync, downloads, content, questions, games, tracing |
 | `npm run test:ui` | Shared components, right-to-left layout |
 | `npm run test:cloud` | Accounts, security rules and sync on the Firebase emulators. Needs Java 25 and `npm i -g firebase-tools` |
 | `npm run test:e2e` | The whole app in Edge, two tests at a time. Start `npx expo start --web --port 8090` first; set `CHROME` for another browser |
@@ -46,7 +46,7 @@ Without this step the app says the cloud is not set up, and everything else work
 | Path | Contents |
 | --- | --- |
 | `app/` | Screens (Expo Router) |
-| `src/core/` | Rules without React Native: questions, games, tracing, merging, PIN. Can be reused by a web app |
+| `src/core/` | Rules without React Native: questions, games, tracing, merging. Can be reused by a web app |
 | `src/content/` | All learning content as JSON, checked by `schema.ts` |
 | `src/localization/strings.txt` | Interface texts, one row per text. Run `npm run i18n` after a change |
 | `src/database/` | SQLite, migrations, repository |
@@ -60,4 +60,4 @@ Without this step the app says the cloud is not set up, and everything else work
 - Everything is saved in SQLite on the device first. With a cloud account, a queue uploads it later and retries after errors.
 - Two devices can be used offline and synced in any order: the best score, completed state and rewards are kept.
 - Deleting a child leaves a marker in the cloud, so an old device cannot bring the data back.
-- The PIN is stored as a salted hash in the system's secure storage, not in SQLite. Drawings and writing never leave the device.
+- No PIN: the parent area opens when a grown-up holds the lock for 2 seconds, so a quick tap by a small child does not open it. Drawings and writing never leave the device.

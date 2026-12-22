@@ -25,22 +25,13 @@ onb3Body|কোনো বিজ্ঞাপন নেই, চ্যাট নে
 chooseLanguage|অ্যাপের ভাষা বেছে নাও|Choose the app language|اختر لغة التطبيق|ऐप की भाषा चुनो
 chooseLearning|কোন ভাষা শিখবে?|Which language will you learn?|أي لغة ستتعلم؟|कौन सी भाषा सीखोगे?
 parentSetup|অভিভাবক সেটআপ|Parent setup|إعداد ولي الأمر|अभिभावक सेटअप
-parentSetupBody|৪ সংখ্যার একটি পিন দিন। সেটিংস ও রিপোর্ট এই পিন দিয়ে সুরক্ষিত থাকবে।|Choose a 4-digit PIN. It protects settings and reports.|اختر رمزًا من 4 أرقام لحماية الإعدادات والتقارير.|4 अंकों का पिन चुनें। इससे सेटिंग और रिपोर्ट सुरक्षित रहेंगी।
-pin|পিন|PIN|الرمز|पिन
-pinConfirm|পিন আবার দিন|Repeat PIN|أعد إدخال الرمز|पिन दोबारा डालें
-pinMismatch|পিন দুটি মেলেনি|The PINs do not match|الرمزان غير متطابقين|पिन मेल नहीं खाते
+parentSetupBody|সেটিংস আর রিপোর্ট খুলতে হোমের তালা বোতামটি ২ সেকেন্ড চেপে ধরে রাখুন। ছোটরা হঠাৎ ছুঁয়ে দিলে খুলবে না।|To open settings and reports, hold the lock button on the home screen for 2 seconds. A quick tap by a small child will not open it.|لفتح الإعدادات والتقارير، اضغط مطولًا على زر القفل في الشاشة الرئيسية لمدة ثانيتين. اللمسة السريعة من طفل صغير لن تفتحه.|सेटिंग और रिपोर्ट खोलने के लिए होम पर ताले वाले बटन को 2 सेकंड दबाकर रखें। छोटे बच्चे के जल्दी छूने से नहीं खुलेगा।
+holdToOpen|খুলতে তালাটি ২ সেকেন্ড চেপে ধরে রাখুন|Hold the lock for 2 seconds to open|اضغط على القفل لمدة ثانيتين للفتح|खोलने के लिए ताले को 2 सेकंड दबाकर रखें
 pinInvalid|৪টি সংখ্যা দিন|Enter 4 digits|أدخل 4 أرقام|4 अंक डालें
-pinWrong|ভুল পিন|Wrong PIN|رمز خاطئ|गलत पिन
-pinLocked|অনেকবার ভুল হয়েছে। {{s}} সেকেন্ড পরে চেষ্টা করুন।|Too many tries. Wait {{s}} seconds.|محاولات كثيرة. انتظر {{s}} ثانية.|बहुत बार गलत हुआ। {{s}} सेकंड रुकें।
 consent|আমি অভিভাবক। এই ডিভাইসে সন্তানের ডাকনাম, বয়স ও শেখার অগ্রগতি সংরক্ষণে সম্মতি দিচ্ছি।|I am the parent or guardian. I agree to store my child's nickname, age and learning progress on this device.|أنا ولي الأمر، وأوافق على حفظ لقب طفلي وعمره وتقدمه على هذا الجهاز.|मैं अभिभावक हूँ। इस डिवाइस पर बच्चे का उपनाम, उम्र और प्रगति सहेजने की सहमति है।
 parentGate|শুধু অভিভাবকদের জন্য|Grown-ups only|للكبار فقط|केवल बड़ों के लिए
-enterPin|আপনার পিন দিন|Enter your PIN|أدخل رمزك|अपना पिन डालें
-forgotPin|পিন ভুলে গেছেন?|Forgot PIN?|نسيت الرمز؟|पिन भूल गए?
-forgotPinBody|ক্লাউড অ্যাকাউন্টে লগইন থাকলে পাসওয়ার্ড দিয়ে নতুন পিন দিন। নইলে এই ডিভাইসের সব তথ্য মুছে নতুন করে শুরু করতে হবে।|If you are signed in to a cloud account, set a new PIN with your password. Otherwise you must erase this device's data and start again.|إن كنت مسجلًا في حساب سحابي فعيّن رمزًا جديدًا بكلمة المرور، وإلا فعليك مسح بيانات هذا الجهاز والبدء من جديد.|क्लाउड खाते में लॉगिन हैं तो पासवर्ड से नया पिन बनाएँ। नहीं तो इस डिवाइस का डेटा मिटाकर फिर शुरू करना होगा।
 eraseAll|এই ডিভাইসের সব তথ্য মুছুন|Erase all data on this device|مسح كل البيانات على هذا الجهاز|इस डिवाइस का सारा डेटा मिटाएँ
 eraseConfirm|সব প্রোফাইল, অগ্রগতি ও ছবি স্থায়ীভাবে মুছে যাবে। নিশ্চিত?|All profiles, progress and drawings will be permanently deleted. Are you sure?|ستُحذف كل الملفات والتقدم والرسومات نهائيًا. هل أنت متأكد؟|सभी प्रोफ़ाइल, प्रगति और चित्र हमेशा के लिए मिट जाएँगे। पक्का?
-newPin|নতুন পিন|New PIN|رمز جديد|नया पिन
-changePin|পিন বদলান|Change PIN|تغيير الرمز|पिन बदलें
 createChild|শিশুর প্রোফাইল|Child profile|ملف الطفل|बच्चे की प्रोफ़ाइल
 nickname|ডাকনাম|Nickname|اللقب|उपनाम
 nicknameHint|আসল পুরো নাম দেবেন না|Please do not use a full real name|لا تستخدم الاسم الحقيقي الكامل|असली पूरा नाम न लिखें

@@ -5,7 +5,7 @@ import { ParentGate } from '../../src/components/ParentGate';
 import { C } from '../../src/constants/theme';
 import { useApp } from '../../src/stores/app';
 
-/** Everything under /parent and /auth is behind the PIN. The root layout locks it when the area is left. */
+/** Everything under /parent and /auth is behind the grown-up gate (hold the lock). The root layout locks it when the area is left. */
 export default function ParentLayout() {
   const open = useApp((s) => s.gateOpen);
   useEffect(() => {

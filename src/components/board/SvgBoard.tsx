@@ -1,9 +1,9 @@
 /** Drawing surface. Points are stored in a 100-wide box, so art looks the same on every screen. */
 /* eslint-disable react-hooks/refs -- gesture callbacks run on touch, never while rendering */
-import { Canvas, Circle, DashPathEffect, Group, Path } from '@shopify/react-native-skia';
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Svg, { Circle, Defs, G, Mask, Path, Rect } from 'react-native-svg';
 import { C } from '../../constants/theme';
 import { lineLength, pointAlong, strokeStarts, toSvgPath, type Guide } from '../../core/tracing';
 import type { Stroke } from '../../database/repositories';
@@ -25,10 +25,47 @@ export interface BoardProps {
   label: string;
 }
 
-export default function SkiaBoard({ size, ratio = 1, strokes, onStroke, color, width, erase, guide, outline, label }: BoardProps) {
+type Ink = Stroke & { d: string };
+const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+
+/**
+ * The paint, with the eraser applied in order: each eraser stroke hides only what was drawn before it,
+ * through a mask, so the guide and outline under or over the paint are never rubbed out.
+ */
+function paint(strokes: Ink[], h: number, id: string): ReactNode {
+  let below: ReactNode[] = [];
+  let i = 0;
+  let masks = 0;
+  while (i < strokes.length) {
+    const s = strokes[i]!;
+    if (!s.erase) {
+      below.push(<Path key={`p${i}`} d={s.d} stroke={s.color} strokeWidth={s.width} {...line} />);
+      i++;
+      continue;
+    }
+    const rub: Ink[] = [];
+    while (strokes[i]?.erase) rub.push(strokes[i++]!);
+    const m = `${id}m${masks++}`;
+    below = [
+      <Defs key={`d${m}`}>
+        <Mask id={m} maskUnits="userSpaceOnUse" x={0} y={0} width={100} height={h}>
+          <Rect x={0} y={0} width={100} height={h} fill="#fff" />
+          {rub.map((r, k) => <Path key={k} d={r.d} stroke="#000" strokeWidth={r.width} {...line} />)}
+        </Mask>
+      </Defs>,
+      <G key={`g${m}`} mask={`url(#${m})`}>{below}</G>,
+    ];
+  }
+  return below;
+}
+
+export default function SvgBoard({ size, ratio = 1, strokes, onStroke, color, width, erase, guide, outline, label }: BoardProps) {
   const [live, setLive] = useState<Point[]>([]);
   const points = useRef<Point[]>([]);
   const k = size / 100;
+  const h = 100 * ratio;
+  // Mask ids must be plain words inside url(#...).
+  const id = 'b' + useId().replace(/[^a-zA-Z0-9]/g, '');
 
   const gesture = useMemo(() => {
     const at = (x: number, y: number): Point => [
@@ -52,30 +89,26 @@ export default function SkiaBoard({ size, ratio = 1, strokes, onStroke, color, w
   }, [k, ratio, color, width, erase, onStroke]);
 
   const done = useMemo(() => strokes.map((s) => ({ ...s, d: toSvgPath(s.points) })), [strokes]);
+  // Saved paint is built once per change, not on every finger move.
+  const saved = useMemo(() => paint(done, h, id), [done, h, id]);
+  const liveD = live.length ? toSvgPath(live) : '';
+  const shown = erase && liveD ? paint([...done, { color, width, erase: true, points: live, d: liveD }], h, id) : saved;
+
   const starts = useMemo(() => (guide?.ordered ? strokeStarts(guide.strokes) : []), [guide]);
   const guideLines = useMemo(() => guide?.strokes.map((s) => toSvgPath(s)) ?? [], [guide]);
 
   return (
     <GestureDetector gesture={gesture}>
       <View accessible accessibilityLabel={label} testID="board" style={[styles.board, { width: size, height: size * ratio }]}>
-        <Canvas style={{ width: size, height: size * ratio }}>
-          <Group transform={[{ scale: k }]}>
-            {guideLines.map((d, i) => <Path key={`w${i}`} path={d} style="stroke" strokeWidth={13} strokeCap="round" strokeJoin="round" color="#E8E2FA" />)}
-            {guideLines.map((d, i) => (
-              <Path key={`d${i}`} path={d} style="stroke" strokeWidth={1.6} strokeCap="round" color={C.purple}><DashPathEffect intervals={[0.1, 4.5]} /></Path>
-            ))}
-            {/* Its own layer, so the eraser removes ink but not the guide. */}
-            <Group layer>
-              {done.map((s, i) => (
-                <Path key={i} path={s.d} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color={s.color} blendMode={s.erase ? 'clear' : 'srcOver'} />
-              ))}
-              {live.length > 0 && <Path path={toSvgPath(live)} style="stroke" strokeWidth={width} strokeCap="round" strokeJoin="round" color={color} blendMode={erase ? 'clear' : 'srcOver'} />}
-            </Group>
-            {outline?.map((d, i) => <Path key={`o${i}`} path={d} style="stroke" strokeWidth={1.6} strokeCap="round" strokeJoin="round" color={C.ink} />)}
-            {starts.map(({ at: p }, i) => <Circle key={`c${i}`} cx={p[0]} cy={p[1]} r={4.6} color={i === 0 ? C.green : '#A08BE8'} />)}
-            {guide?.ordered && guide.strokes.map((s, i) => <Path key={`a${i}`} path={arrow(s, starts[i]?.skip ?? 0)} style="stroke" strokeWidth={1.8} strokeCap="round" strokeJoin="round" color={C.purpleDark} />)}
-          </Group>
-        </Canvas>
+        <Svg width={size} height={size * ratio} viewBox={`0 0 100 ${h}`} pointerEvents="none">
+          {guideLines.map((d, i) => <Path key={`w${i}`} d={d} stroke="#E8E2FA" strokeWidth={13} {...line} />)}
+          {guideLines.map((d, i) => <Path key={`d${i}`} d={d} stroke={C.purple} strokeWidth={1.6} strokeDasharray={[0.1, 4.5]} {...line} />)}
+          <G>{shown}</G>
+          {liveD && !erase ? <Path d={liveD} stroke={color} strokeWidth={width} {...line} /> : null}
+          {outline?.map((d, i) => <Path key={`o${i}`} d={d} stroke={C.ink} strokeWidth={1.6} {...line} />)}
+          {starts.map(({ at: p }, i) => <Circle key={`c${i}`} cx={p[0]} cy={p[1]} r={4.6} fill={i === 0 ? C.green : '#A08BE8'} />)}
+          {guide?.ordered && guide.strokes.map((s, i) => <Path key={`a${i}`} d={arrow(s, starts[i]?.skip ?? 0)} stroke={C.purpleDark} strokeWidth={1.8} {...line} />)}
+        </Svg>
         {starts.map(({ at: p }, i) => (
           <View key={i} pointerEvents="none" style={{ position: 'absolute', left: (p[0] - 5) * k, top: (p[1] - 5) * k, width: 10 * k, height: 10 * k, alignItems: 'center', justifyContent: 'center' }}>
             <Txt size={13} color={C.white} center>{i + 1}</Txt>

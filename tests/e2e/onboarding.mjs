@@ -11,8 +11,7 @@ try {
   await a.tap('পরের'); await a.tap('পরের'); await a.tap('শুরু করি');
   await a.at(/onboarding\/parent/);
   await a.tap(/^আমি অভিভাবক/); await a.shot('03-parent');
-  await a.pin('4826'); await a.text(/পিন আবার দিন/); await a.pin('1111'); await a.text(/মেলেনি/);
-  await a.pin('4826'); await a.text(/পিন আবার দিন/); await a.pin('4826');
+  await a.text(/২ সেকেন্ড/); await a.tap('পরের');
   await a.at(/profile\/create/);
   await a.tap('শুরু করি'); await a.text(/১–২০ অক্ষরের/);
   await a.type('ডাকনাম', 'টুনি'); await a.tap('৫'); await a.shot('04-child');

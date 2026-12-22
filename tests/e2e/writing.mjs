@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { run } from './run.mjs';
 const guides = JSON.parse(fs.readFileSync('src/content/guides.json', 'utf8'));
 await run('writing', async (a, step) => {
-  const box = async () => { const e = await a.page.waitForSelector('[data-testid="board"] canvas', { timeout: 25000 }); await e.evaluate((x) => x.scrollIntoView({ block: 'center' })); await a.sleep(150); return e.boundingBox(); };
+  const box = async () => { const e = await a.page.waitForSelector('[data-testid="board"]', { timeout: 25000 }); await e.evaluate((x) => x.scrollIntoView({ block: 'center' })); await a.sleep(150); return e.boundingBox(); };
   const draw = async (line) => {
     const b = await box(); const k = b.width / 100; const m = a.page.mouse;
     await m.move(b.x + line[0][0] * k, b.y + line[0][1] * k); await m.down();

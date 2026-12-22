@@ -1,8 +1,6 @@
-import crypto from 'node:crypto';
 import { lettersOf, MATH_TOPICS } from '../../src/content';
 import { guideFor } from '../../src/content/guides';
 import { catchRounds, choiceRounds, differenceRounds, GAMES, memoryDeck, orderRounds, scoreOf, spellRounds, starsFor } from '../../src/core/games';
-import { createPin } from '../../src/core/pin';
 import * as Q from '../../src/core/questions';
 import { isTimeUp, levelFromStars } from '../../src/core/rules';
 import { arabicForms, levelForAge, seeded, splitUnits, toDigits } from '../../src/core/text';
@@ -141,24 +139,5 @@ describe('handwriting', () => {
 describe('parent controls', () => {
   test('time limit', () => {
     expect([isTimeUp(1799, 30, 0), isTimeUp(1800, 30, 0), isTimeUp(1800, 30, 15), isTimeUp(99999, 0, 0)]).toEqual([false, true, false, false]);
-  });
-  test('PIN is hashed, locks after five wrong tries, and the lock survives a restart', async () => {
-    const store = new Map<string, string>();
-    let now = 0;
-    const make = () => createPin({
-      get: async (k) => store.get(k) ?? null, set: async (k, v) => { store.set(k, v); }, remove: async (k) => { store.delete(k); },
-      hash: async (s) => crypto.createHash('sha256').update(s).digest('hex'), salt: () => 'salt', now: () => now,
-    });
-    const p = make();
-    expect((await p.check('0000')).ok).toBe(false); // no PIN yet must not open the gate
-    await p.save('4826');
-    expect([...store.values()].join()).not.toContain('4826');
-    expect(await p.check('4826')).toEqual({ ok: true });
-    for (let i = 0; i < 4; i++) expect(await p.check('1111')).toEqual({ ok: false, waitSeconds: 0 });
-    expect(await p.check('1111')).toEqual({ ok: false, waitSeconds: 30 });
-    expect(await make().check('4826')).toEqual({ ok: false, waitSeconds: 30 });
-    now = 30_001;
-    expect(await p.check('4826')).toEqual({ ok: true });
-    await expect(p.save('12a4')).rejects.toThrow();
   });
 });

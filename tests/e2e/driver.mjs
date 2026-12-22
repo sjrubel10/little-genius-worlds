@@ -6,13 +6,13 @@ export const URL_BASE = process.env.APP_URL ?? 'http://localhost:8090';
 const SHOTS = process.env.SHOTS ?? 'node_modules/.cache/shots';
 fs.mkdirSync(SHOTS, { recursive: true });
 
-export async function open({ width = 390, height = 844 } = {}) {
+export async function open({ width = 390, height = 844, scale = 1 } = {}) {
   const browser = await puppeteer.launch({
     executablePath: process.env.CHROME ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
     headless: true, pipe: true, timeout: 15000, args: ['--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'],
   });
   const page = await browser.newPage();
-  await page.setViewport({ width, height, deviceScaleFactor: 1, hasTouch: true });
+  await page.setViewport({ width, height, deviceScaleFactor: scale, hasTouch: true });
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message ?? e}`));
   page.on('console', (m) => { if (m.type() === 'error' && !/favicon|speech/i.test(m.text())) errors.push(`console: ${m.text().slice(0, 400)}`); });
@@ -42,9 +42,13 @@ export async function open({ width = 390, height = 844 } = {}) {
     },
     async at(re, timeout = 8000) { await page.waitForFunction((s) => new RegExp(s).test(location.pathname), { timeout, polling: 60 }, re.source).catch(() => { throw new Error(`Not at ${re}, but at ${page.url()}`); }); },
     async go(path) { await page.goto(URL_BASE + path, { waitUntil: 'domcontentloaded', timeout: 60000 }); },
-    async pin(p) { for (const d of p) await app.tap(d); },
+    /** The grown-up gate opens only when the lock is held down for 2 seconds. */
+    async hold(name = /Hold the lock|القفل|তালাটি|ताले/, ms = 2400) {
+      const e = await app.find(name, 20000); await e.evaluate((x) => x.scrollIntoView({ block: 'center' })); const b = await e.boundingBox();
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await app.sleep(ms); await page.mouse.up(); await app.sleep(200);
+    },
     async shot(name) { await page.screenshot({ path: `${SHOTS}/${name}.png` }); },
-    /** First run: language, consent, PIN, child. Labels are the English interface unless given. */
+    /** First run: language, consent, child. Labels are the English interface unless given. */
     async setUp({ nickname = 'Tuni', age = 8, learn = 'English' } = {}) {
       await app.go('/');
       await app.at(/onboarding\/language/, 60000);
@@ -53,9 +57,7 @@ export async function open({ width = 390, height = 844 } = {}) {
       await app.at(/onboarding$/);
       await app.tap('Next'); await app.tap('Next'); await app.tap("Let's start");
       await app.tap(/^I am the parent/);
-      await app.pin('4826');
-      await app.text(/Repeat PIN/);
-      await app.pin('4826');
+      await app.tap('Next');
       await app.at(/profile\/create/);
       await app.type('Nickname', nickname);
       await app.tap(String(age));

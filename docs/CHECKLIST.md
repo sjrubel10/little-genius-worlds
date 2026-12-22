@@ -13,7 +13,7 @@ Last full test run: 22 December 2026, on Windows, in Microsoft Edge and on the F
 | 5. Games: all 15 | Done | Each one played to the end in the browser |
 | 6. Offline: sync queue, download manager | Done | Unit tests with a local server |
 | 7. Firebase: accounts, sync, security rules | Code done, no project connected | Emulators only |
-| 8. Parent area: PIN, report, screen time, settings, deletion | Done | Browser |
+| 8. Parent area: hold-to-open gate (no PIN), report, screen time, settings, deletion | Done | Browser |
 | 9. Testing and release | Open, see below | |
 
 ## Results of the last run
