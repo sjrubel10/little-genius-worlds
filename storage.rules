@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Content only. Children's drawings and writing are never uploaded.
+    match /packs/{file=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.get('admin', false) == true && (request.resource == null || request.resource.size < 200 * 1024 * 1024);
+    }
+  }
+}

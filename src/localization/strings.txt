@@ -1,0 +1,231 @@
+# key | bn | en | ar | hi   -> run: npm run i18n
+appName|লিটল জিনিয়াস ওয়ার্ল্ড|Little Genius World|عالم العبقري الصغير|लिटिल जीनियस वर्ल्ड
+tagline|খেলো • শেখো • চর্চা করো • জেতো|Play • Learn • Practice • Reward|العب • تعلّم • تدرّب • اربح|खेलो • सीखो • अभ्यास करो • जीतो
+loading|লোড হচ্ছে…|Loading…|جارٍ التحميل…|लोड हो रहा है…
+next|পরের|Next|التالي|आगे
+back|ফিরে যাও|Back|رجوع|वापस
+start|শুরু করি|Let's start|لنبدأ|शुरू करें
+save|সংরক্ষণ|Save|حفظ|सहेजें
+cancel|বাতিল|Cancel|إلغاء|रद्द करें
+delete|মুছে ফেলুন|Delete|حذف|हटाएँ
+edit|সম্পাদনা|Edit|تعديل|बदलें
+done|শেষ|Done|تم|हो गया
+retry|আবার চেষ্টা করো|Try again|حاول مرة أخرى|फिर कोशिश करो
+playAgain|আবার খেলো|Play again|العب مرة أخرى|फिर खेलो
+listen|শোনো|Listen|استمع|सुनो
+home|হোম|Home|الرئيسية|होम
+somethingWrong|একটু সমস্যা হয়েছে|Something went wrong|حدث خطأ ما|कुछ गड़बड़ हो गई
+empty|এখানে এখনো কিছু নেই|Nothing here yet|لا يوجد شيء هنا بعد|यहाँ अभी कुछ नहीं है
+onb1Title|বন্ধুদের সাথে শেখো|Learn with friends|تعلّم مع الأصدقاء|दोस्तों के साथ सीखो
+onb1Body|এলি, লিও, বোবো আর মিমি তোমাকে চারটি ভাষা শেখাবে।|Ellie, Leo, Bobo and Mimi will teach you four languages.|سيعلّمك إيلي وليو وبوبو وميمي أربع لغات.|एली, लियो, बोबो और मिमी तुम्हें चार भाषाएँ सिखाएँगे।
+onb2Title|খেলতে খেলতে শেখা|Play and learn|العب وتعلّم|खेल-खेल में सीखो
+onb2Body|গেম, গল্প, ছড়া, লেখা আর আঁকা — সব এক জায়গায়।|Games, stories, rhymes, writing and drawing in one place.|ألعاب وقصص وأناشيد وكتابة ورسم في مكان واحد.|खेल, कहानियाँ, कविताएँ, लिखना और चित्र — सब एक जगह।
+onb3Title|নিরাপদ ও অফলাইন|Safe and offline|آمن وبدون إنترنت|सुरक्षित और ऑफ़लाइन
+onb3Body|কোনো বিজ্ঞাপন নেই, চ্যাট নেই। ইন্টারনেট ছাড়াও চলে।|No ads, no chat. Works without the internet.|بلا إعلانات وبلا دردشة. يعمل بدون إنترنت.|न विज्ञापन, न चैट। बिना इंटरनेट भी चलता है।
+chooseLanguage|অ্যাপের ভাষা বেছে নাও|Choose the app language|اختر لغة التطبيق|ऐप की भाषा चुनो
+chooseLearning|কোন ভাষা শিখবে?|Which language will you learn?|أي لغة ستتعلم؟|कौन सी भाषा सीखोगे?
+parentSetup|অভিভাবক সেটআপ|Parent setup|إعداد ولي الأمر|अभिभावक सेटअप
+parentSetupBody|৪ সংখ্যার একটি পিন দিন। সেটিংস ও রিপোর্ট এই পিন দিয়ে সুরক্ষিত থাকবে।|Choose a 4-digit PIN. It protects settings and reports.|اختر رمزًا من 4 أرقام لحماية الإعدادات والتقارير.|4 अंकों का पिन चुनें। इससे सेटिंग और रिपोर्ट सुरक्षित रहेंगी।
+pin|পিন|PIN|الرمز|पिन
+pinConfirm|পিন আবার দিন|Repeat PIN|أعد إدخال الرمز|पिन दोबारा डालें
+pinMismatch|পিন দুটি মেলেনি|The PINs do not match|الرمزان غير متطابقين|पिन मेल नहीं खाते
+pinInvalid|৪টি সংখ্যা দিন|Enter 4 digits|أدخل 4 أرقام|4 अंक डालें
+pinWrong|ভুল পিন|Wrong PIN|رمز خاطئ|गलत पिन
+pinLocked|অনেকবার ভুল হয়েছে। {{s}} সেকেন্ড পরে চেষ্টা করুন।|Too many tries. Wait {{s}} seconds.|محاولات كثيرة. انتظر {{s}} ثانية.|बहुत बार गलत हुआ। {{s}} सेकंड रुकें।
+consent|আমি অভিভাবক। এই ডিভাইসে সন্তানের ডাকনাম, বয়স ও শেখার অগ্রগতি সংরক্ষণে সম্মতি দিচ্ছি।|I am the parent or guardian. I agree to store my child's nickname, age and learning progress on this device.|أنا ولي الأمر، وأوافق على حفظ لقب طفلي وعمره وتقدمه على هذا الجهاز.|मैं अभिभावक हूँ। इस डिवाइस पर बच्चे का उपनाम, उम्र और प्रगति सहेजने की सहमति है।
+parentGate|শুধু অভিভাবকদের জন্য|Grown-ups only|للكبار فقط|केवल बड़ों के लिए
+enterPin|আপনার পিন দিন|Enter your PIN|أدخل رمزك|अपना पिन डालें
+forgotPin|পিন ভুলে গেছেন?|Forgot PIN?|نسيت الرمز؟|पिन भूल गए?
+forgotPinBody|ক্লাউড অ্যাকাউন্টে লগইন থাকলে পাসওয়ার্ড দিয়ে নতুন পিন দিন। নইলে এই ডিভাইসের সব তথ্য মুছে নতুন করে শুরু করতে হবে।|If you are signed in to a cloud account, set a new PIN with your password. Otherwise you must erase this device's data and start again.|إن كنت مسجلًا في حساب سحابي فعيّن رمزًا جديدًا بكلمة المرور، وإلا فعليك مسح بيانات هذا الجهاز والبدء من جديد.|क्लाउड खाते में लॉगिन हैं तो पासवर्ड से नया पिन बनाएँ। नहीं तो इस डिवाइस का डेटा मिटाकर फिर शुरू करना होगा।
+eraseAll|এই ডিভাইসের সব তথ্য মুছুন|Erase all data on this device|مسح كل البيانات على هذا الجهاز|इस डिवाइस का सारा डेटा मिटाएँ
+eraseConfirm|সব প্রোফাইল, অগ্রগতি ও ছবি স্থায়ীভাবে মুছে যাবে। নিশ্চিত?|All profiles, progress and drawings will be permanently deleted. Are you sure?|ستُحذف كل الملفات والتقدم والرسومات نهائيًا. هل أنت متأكد؟|सभी प्रोफ़ाइल, प्रगति और चित्र हमेशा के लिए मिट जाएँगे। पक्का?
+newPin|নতুন পিন|New PIN|رمز جديد|नया पिन
+changePin|পিন বদলান|Change PIN|تغيير الرمز|पिन बदलें
+createChild|শিশুর প্রোফাইল|Child profile|ملف الطفل|बच्चे की प्रोफ़ाइल
+nickname|ডাকনাম|Nickname|اللقب|उपनाम
+nicknameHint|আসল পুরো নাম দেবেন না|Please do not use a full real name|لا تستخدم الاسم الحقيقي الكامل|असली पूरा नाम न लिखें
+nicknameError|১–২০ অক্ষরের ডাকনাম দিন|Enter a nickname of 1–20 characters|أدخل لقبًا من 1 إلى 20 حرفًا|1–20 अक्षरों का उपनाम डालें
+chooseAge|বয়স কত?|How old?|كم العمر؟|उम्र कितनी है?
+chooseAvatar|একটি ছবি বেছে নাও|Pick an avatar|اختر صورة|एक अवतार चुनो
+addChild|শিশু যোগ করুন|Add child|إضافة طفل|बच्चा जोड़ें
+whoIsPlaying|কে খেলবে?|Who is playing?|من سيلعب؟|कौन खेलेगा?
+hello|হ্যালো, {{name}}!|Hello, {{name}}!|مرحبًا {{name}}!|नमस्ते, {{name}}!
+readyToLearn|আজ কী শিখবে?|What shall we learn today?|ماذا سنتعلم اليوم؟|आज क्या सीखेंगे?
+dailyGoal|আজকের লক্ষ্য|Today's goal|هدف اليوم|आज का लक्ष्य
+languageSchool|ভাষা স্কুল|Language School|مدرسة اللغات|भाषा स्कूल
+alphabet|বর্ণমালা|Alphabet|الحروف|वर्णमाला
+numbers|সংখ্যা|Numbers|الأرقام|संख्याएँ
+math|গণিত|Math|الرياضيات|गणित
+writing|লেখা শেখা|Writing Academy|أكاديمية الكتابة|लिखना सीखो
+poems|ছড়া ও কবিতা|Rhymes & Poems|أناشيد وقصائد|कविताएँ
+stories|গল্পের দেশ|Story Land|أرض القصص|कहानियों का देश
+games|গেম জোন|Game Zone|منطقة الألعاب|खेल क्षेत्र
+drawing|আঁকার ঘর|Drawing Studio|مرسم الألوان|चित्रशाला
+rewards|পুরস্কার|Rewards|الجوائز|पुरस्कार
+myProfile|আমার প্রোফাইল|My profile|ملفي|मेरी प्रोफ़ाइल
+switchChild|প্রোফাইল বদলাও|Switch profile|تبديل الملف|प्रोफ़ाइल बदलो
+vocabulary|শব্দ শেখা|Words|الكلمات|शब्द
+sentences|বাক্য|Sentences|الجمل|वाक्य
+sentenceBuilder|বাক্য বানাও|Build a sentence|كوّن جملة|वाक्य बनाओ
+listening|শুনে চেনো|Listening|الاستماع|सुनो और चुनो
+quiz|কুইজ|Quiz|اختبار|क्विज़
+grammar|ব্যাকরণ|Grammar|القواعد|व्याकरण
+knowledge|সাধারণ জ্ঞান|General knowledge|معلومات عامة|सामान्य ज्ञान
+composition|রচনা|Composition|التعبير|रचना
+compositionHint|ভাবো, তারপর নিজের মতো লেখো|Think, then write in your own words|فكّر ثم اكتب بأسلوبك|सोचो, फिर अपने शब्दों में लिखो
+letterForms|বর্ণের রূপ|Letter forms|أشكال الحرف|अक्षर के रूप
+formIsolated|একা|Alone|منفصل|अकेला
+formInitial|শুরুতে|Start|أول|शुरू में
+formMedial|মাঝে|Middle|وسط|बीच में
+formFinal|শেষে|End|آخر|अंत में
+notConnecting|এই বর্ণ পরের বর্ণের সাথে যুক্ত হয় না|This letter does not join the next one|هذا الحرف لا يتصل بما بعده|यह अक्षर अगले से नहीं जुड़ता
+joinLetters|বর্ণ যুক্ত করি|Join the letters|وصل الحروف|अक्षर जोड़ो
+trace|আঙুল দিয়ে লেখো|Trace it|تتبّع الحرف|उँगली से लिखो
+counting|গোনা|Counting|العد|गिनती
+tables|নামতা|Times tables|جدول الضرب|पहाड़े
+addition|যোগ|Addition|الجمع|जोड़
+subtraction|বিয়োগ|Subtraction|الطرح|घटाव
+multiplication|গুণ|Multiplication|الضرب|गुणा
+division|ভাগ|Division|القسمة|भाग
+patterns|প্যাটার্ন|Patterns|الأنماط|पैटर्न
+patternQ|এরপর কী আসবে?|What comes next?|ما التالي؟|आगे क्या आएगा?
+shapes|আকৃতি|Shapes|الأشكال|आकृतियाँ
+colors|রং|Colors|الألوان|रंग
+problems|সমস্যার সমাধান|Problem solving|حل المسائل|सवाल हल करो
+wordProblemAdd|{{a}}টি {{e}} আছে, আরও {{b}}টি এলো। মোট কয়টি?|You have {{a}} {{e}} and get {{b}} more. How many now?|لديك {{a}} {{e}} وحصلت على {{b}} أخرى. كم المجموع؟|{{a}} {{e}} हैं, {{b}} और आए। कुल कितने?
+wordProblemSub|{{a}}টি {{e}} থেকে {{b}}টি দিলে কয়টি থাকে?|You have {{a}} {{e}} and give away {{b}}. How many are left?|لديك {{a}} {{e}} وأعطيت {{b}}. كم بقي؟|{{a}} {{e}} में से {{b}} दे दिए। कितने बचे?
+howMany|কয়টি আছে?|How many?|كم العدد؟|कितने हैं?
+digitStyle|সংখ্যার ধরন|Number style|نوع الأرقام|अंकों का प्रकार
+writeLetters|বর্ণ লেখা|Trace letters|تتبّع الحروف|अक्षर लिखो
+writeNumbers|সংখ্যা লেখা|Trace numbers|تتبّع الأرقام|अंक लिखो
+writeCopy|দেখে লেখো|Look and copy|انظر واكتب|देखकर लिखो
+writeWords|শব্দ লেখা|Write words|اكتب كلمات|शब्द लिखो
+writeSentences|বাক্য লেখা|Write sentences|اكتب جملًا|वाक्य लिखो
+writeFree|ইচ্ছেমতো লেখো|Free writing|كتابة حرة|मनचाहा लिखो
+connectDots|বিন্দু মেলাও|Connect the dots|صِل النقاط|बिंदु जोड़ो
+connectDotsHint|১ থেকে শুরু করে একে একে ছোঁও|Touch the dots in order from 1|المس النقاط بالترتيب من 1|1 से शुरू करके क्रम से छुओ
+undo|আগেরটা|Undo|تراجع|पहले जैसा
+redo|আবার করো|Redo|إعادة|दोबारा
+clear|সব মুছো|Clear|مسح|साफ़ करो
+eraser|রাবার|Eraser|ممحاة|रबर
+check|দেখি তো|Check|تحقق|जाँचो
+greatJob|দারুণ!|Great job!|أحسنت!|बहुत बढ़िया!
+goodTry|ভালো চেষ্টা! আবার করি|Good try! Let's go again|محاولة جيدة! لنكرر|अच्छी कोशिश! फिर करें
+followDots|বিন্দুর উপর দিয়ে লেখো|Follow the dots|اتبع النقاط|बिंदुओं पर लिखो
+startAtGreen|সবুজ ১ থেকে শুরু করো|Start at the green 1|ابدأ من 1 الأخضر|हरे 1 से शुरू करो
+play|চালাও|Play|تشغيل|चलाओ
+pause|থামাও|Pause|إيقاف|रोको
+repeat|বারবার|Repeat|تكرار|दोहराओ
+favorite|প্রিয়|Favorite|المفضلة|पसंदीदा
+sayIt|লাইন ছুঁয়ে শোনো, তারপর নিজে বলো|Tap a line to hear it, then say it yourself|المس السطر لتسمعه ثم ردده|पंक्ति छूकर सुनो, फिर खुद बोलो
+noVoice|এই ডিভাইসে এই ভাষার কণ্ঠ নেই। বড়দের বলো ডিভাইসের সেটিংসে কণ্ঠটি যোগ করতে।|This device has no voice for this language. Ask a grown-up to add one in the device settings.|لا يوجد صوت لهذه اللغة على هذا الجهاز. اطلب من شخص كبير إضافته من إعدادات الجهاز.|इस डिवाइस में इस भाषा की आवाज़ नहीं है। बड़ों से कहो कि डिवाइस की सेटिंग में जोड़ें।
+moral|শিক্ষা|What we learned|ماذا تعلمنا|सीख
+score|স্কোর|Score|النتيجة|स्कोर
+best|সেরা: {{n}}%|Best: {{n}}%|الأفضل: {{n}}%|सर्वश्रेष्ठ: {{n}}%
+g_letter-catcher|বর্ণ ধরো|Letter Catcher|صائد الحروف|अक्षर पकड़ो
+g_fruit-counting|ফল গোনা|Fruit Counting|عد الفواكه|फल गिनो
+g_word-builder|শব্দ গড়ো|Word Builder|باني الكلمات|शब्द बनाओ
+g_memory-match|জোড়া খোঁজো|Memory Match|لعبة الذاكرة|जोड़ी मिलाओ
+g_color-puzzle|রঙের ধাঁধা|Color Puzzle|لغز الألوان|रंग पहेली
+g_shape-matching|আকৃতি মেলাও|Shape Matching|مطابقة الأشكال|आकृति मिलाओ
+g_sound-detective|শব্দ গোয়েন্দা|Sound Detective|محقق الأصوات|ध्वनि जासूस
+g_math-adventure|গণিত অভিযান|Math Adventure|مغامرة الحساب|गणित यात्रा
+g_missing-letter|হারানো বর্ণ|Missing Letter|الحرف المفقود|छूटा अक्षर
+g_picture-quiz|ছবি কুইজ|Picture Quiz|اختبار الصور|चित्र क्विज़
+g_animal-sound|পশুপাখির ডাক|Animal Sounds|أصوات الحيوانات|जानवरों की आवाज़
+g_number-puzzle|সংখ্যার ধাঁধা|Number Puzzle|لغز الأرقام|संख्या पहेली
+g_spelling-challenge|বানান চ্যালেঞ্জ|Spelling Challenge|تحدي التهجئة|वर्तनी चुनौती
+g_find-difference|পার্থক্য খোঁজো|Find the Difference|أوجد الاختلاف|अंतर ढूँढो
+g_alphabet-puzzle|বর্ণমালার ধাঁধা|Alphabet Puzzle|لغز الحروف|वर्णमाला पहेली
+i_letter-catcher|উপরে দেখানো বর্ণটি ধরো|Tap the letter shown at the top|المس الحرف الظاهر في الأعلى|ऊपर दिखा अक्षर छुओ
+i_fruit-counting|ফলগুলো গুনে সঠিক সংখ্যা বেছে নাও|Count the fruit and pick the number|عد الفواكه واختر الرقم|फल गिनो और सही संख्या चुनो
+i_word-builder|বর্ণগুলো সাজিয়ে শব্দ বানাও|Put the letters in order to make the word|رتّب الحروف لتكوّن الكلمة|अक्षर सजाकर शब्द बनाओ
+i_memory-match|একই রকম দুটি কার্ড খোঁজো|Find two cards that match|ابحث عن بطاقتين متطابقتين|एक जैसे दो कार्ड ढूँढो
+i_color-puzzle|নামের সাথে মেলে এমন রং বেছে নাও|Pick the color that matches the name|اختر اللون المطابق للاسم|नाम से मिलता रंग चुनो
+i_shape-matching|নামের সাথে মেলে এমন আকৃতি বেছে নাও|Pick the shape that matches the name|اختر الشكل المطابق للاسم|नाम से मिलती आकृति चुनो
+i_sound-detective|শুনে সঠিক ছবিটি বেছে নাও|Listen and pick the right picture|استمع واختر الصورة الصحيحة|सुनकर सही चित्र चुनो
+i_math-adventure|অঙ্কটি করে উত্তর বেছে নাও|Solve it and pick the answer|حل المسألة واختر الجواب|सवाल हल करके उत्तर चुनो
+i_missing-letter|কোন বর্ণটি হারিয়ে গেছে?|Which letter is missing?|ما الحرف المفقود؟|कौन सा अक्षर छूटा है?
+i_picture-quiz|ছবিটির নাম কী?|What is in the picture?|ما اسم الصورة؟|चित्र में क्या है?
+i_animal-sound|কোন প্রাণী এভাবে ডাকে?|Which animal makes this sound?|أي حيوان يصدر هذا الصوت؟|कौन सा जानवर ऐसे बोलता है?
+i_number-puzzle|ছোট থেকে বড় ক্রমে ছোঁও|Tap from smallest to biggest|المس من الأصغر إلى الأكبر|छोटे से बड़े क्रम में छुओ
+i_spelling-challenge|শুনে সঠিক বানান লেখো|Listen and spell the word|استمع وتهجّأ الكلمة|सुनकर सही वर्तनी लिखो
+i_find-difference|নিচের ছবিতে যা আলাদা তা ছোঁও|Tap what is different in the lower picture|المس المختلف في الصورة السفلى|नीचे के चित्र में जो अलग है उसे छुओ
+i_alphabet-puzzle|বর্ণগুলো ক্রমানুসারে ছোঁও|Tap the letters in alphabet order|المس الحروف بالترتيب|अक्षरों को क्रम से छुओ
+coloringPages|রং করার ছবি|Coloring pages|صفحات التلوين|रंग भरने के चित्र
+blankPage|সাদা কাগজ|Blank page|صفحة بيضاء|कोरा काग़ज़
+myArt|আমার আঁকা|My art|رسوماتي|मेरे चित्र
+artSaved|ছবি সংরক্ষণ হয়েছে|Your picture is saved|تم حفظ رسمتك|चित्र सहेजा गया
+stars|তারা|Stars|النجوم|तारे
+level|লেভেল {{n}}|Level {{n}}|المستوى {{n}}|स्तर {{n}}
+badges|ব্যাজ|Badges|الأوسمة|बैज
+certificates|সনদ|Certificates|الشهادات|प्रमाणपत्र
+certificateBody|{{name}} এই ধাপটি শেষ করেছে|{{name}} completed this milestone|أكمل {{name}} هذه المرحلة|{{name}} ने यह पड़ाव पूरा किया
+history|পুরস্কারের ইতিহাস|Reward history|سجل الجوائز|पुरस्कार इतिहास
+b_first-step|প্রথম পদক্ষেপ|First Step|الخطوة الأولى|पहला कदम
+b_letter-explorer|বর্ণ অভিযাত্রী|Letter Explorer|مستكشف الحروف|अक्षर खोजी
+b_number-friend|সংখ্যার বন্ধু|Number Friend|صديق الأرقام|संख्या मित्र
+b_little-writer|খুদে লেখক|Little Writer|الكاتب الصغير|नन्हा लेखक
+b_story-lover|গল্পপ্রেমী|Story Lover|محب القصص|कहानी प्रेमी
+b_game-hero|গেম হিরো|Game Hero|بطل الألعاب|खेल हीरो
+b_young-artist|খুদে শিল্পী|Young Artist|الفنان الصغير|नन्हा कलाकार
+b_genius|ছোট্ট জিনিয়াস|Little Genius|العبقري الصغير|नन्हा जीनियस
+parentDashboard|অভিভাবক ড্যাশবোর্ড|Parent dashboard|لوحة ولي الأمر|अभिभावक डैशबोर्ड
+childProfiles|শিশুদের প্রোফাইল|Child profiles|ملفات الأطفال|बच्चों की प्रोफ़ाइल
+report|অগ্রগতির রিপোর্ট|Progress report|تقرير التقدم|प्रगति रिपोर्ट
+lessonsDone|সম্পন্ন পাঠ|Lessons completed|الدروس المكتملة|पूरे हुए पाठ
+averageScore|গড় স্কোর|Average score|متوسط النتيجة|औसत स्कोर
+timeToday|আজ|Today|اليوم|आज
+timeWeek|গত ৭ দিন|Last 7 days|آخر 7 أيام|पिछले 7 दिन
+minutes|{{n}} মিনিট|{{n}} min|{{n}} دقيقة|{{n}} मिनट
+languageProgress|ভাষার অগ্রগতি|Language progress|تقدم اللغات|भाषा प्रगति
+writingReport|লেখার রিপোর্ট|Writing report|تقرير الكتابة|लेखन रिपोर्ट
+quizResults|কুইজের ফল|Quiz results|نتائج الاختبارات|क्विज़ परिणाम
+gameResults|গেমের ফল|Game performance|نتائج الألعاب|खेल परिणाम
+noData|এখনো কোনো তথ্য নেই|No activity yet|لا يوجد نشاط بعد|अभी कोई गतिविधि नहीं
+screenTime|দৈনিক সময়সীমা|Daily screen time|وقت الشاشة اليومي|दैनिक स्क्रीन समय
+noLimit|সীমা নেই|No limit|بلا حد|कोई सीमा नहीं
+timeUpTitle|এখন বিশ্রামের সময়|Time to rest|حان وقت الراحة|अब आराम का समय
+timeUpBody|আজ অনেক শিখেছ! কাল আবার দেখা হবে।|You learned a lot today! See you tomorrow.|تعلمت كثيرًا اليوم! نراك غدًا.|आज बहुत सीखा! कल फिर मिलेंगे।
+allowMore|আজ আরও ১৫ মিনিট দিন|Allow 15 more minutes today|السماح بـ 15 دقيقة إضافية اليوم|आज 15 मिनट और दें
+settings|সেটিংস|Settings|الإعدادات|सेटिंग
+appLanguage|অ্যাপের ভাষা|App language|لغة التطبيق|ऐप की भाषा
+learningLanguage|শেখার ভাষা|Learning language|لغة التعلّم|सीखने की भाषा
+soundEffects|সাউন্ড ইফেক্ট|Sound effects|المؤثرات الصوتية|ध्वनि प्रभाव
+voice|উচ্চারণের কণ্ঠ|Spoken voice|الصوت المنطوق|बोलने की आवाज़
+reduceMotion|অ্যানিমেশন কমান|Reduce motion|تقليل الحركة|एनिमेशन कम करें
+downloads|অফলাইন ডাউনলোড|Offline downloads|التنزيلات|ऑफ़लाइन डाउनलोड
+builtIn|অ্যাপে আছে, অফলাইনে চলে|Built in, works offline|مدمج ويعمل بدون إنترنت|ऐप में मौजूद, ऑफ़लाइन चलता है
+morePacks|আরও কনটেন্ট প্যাক|More content packs|حزم محتوى إضافية|और कंटेंट पैक
+packsNeedCloud|এই অ্যাপে এখনো ক্লাউড সার্ভার যুক্ত করা হয়নি, তাই নতুন প্যাক নেই।|No cloud server is connected to this app yet, so there are no extra packs.|لم يُربط خادم سحابي بهذا التطبيق بعد، لذا لا توجد حزم إضافية.|इस ऐप से अभी क्लाउड सर्वर नहीं जुड़ा है, इसलिए और पैक नहीं हैं।
+download|ডাউনলোড|Download|تنزيل|डाउनलोड
+downloaded|ডাউনলোড হয়েছে|Downloaded|تم التنزيل|डाउनलोड हो गया
+downloadFailed|ডাউনলোড হয়নি। আবার চেষ্টা করুন।|Download failed. Please try again.|فشل التنزيل. حاول مرة أخرى.|डाउनलोड नहीं हुआ। फिर कोशिश करें।
+lowStorage|ডিভাইসে যথেষ্ট জায়গা নেই|Not enough free space on this device|لا توجد مساحة كافية على الجهاز|डिवाइस में पर्याप्त जगह नहीं है
+offlineNow|ইন্টারনেট নেই। অ্যাপ ঠিকমতো চলবে।|You are offline. The app still works.|أنت غير متصل. التطبيق يعمل.|इंटरनेट नहीं है। ऐप चलता रहेगा।
+account|ক্লাউড অ্যাকাউন্ট|Cloud account|الحساب السحابي|क्लाउड खाता
+cloudOff|এই অ্যাপে ক্লাউড সেট করা হয়নি। সব তথ্য শুধু এই ডিভাইসে আছে।|Cloud is not set up in this app. All data stays on this device.|لم يتم إعداد السحابة. كل البيانات على هذا الجهاز فقط.|इस ऐप में क्लाउड सेट नहीं है। सारा डेटा इसी डिवाइस पर है।
+cloudConsent|আমার অ্যাকাউন্টে সন্তানের ডাকনাম, বয়স ও অগ্রগতি আপলোড করতে সম্মতি দিচ্ছি।|I agree to upload my child's nickname, age and progress to my account.|أوافق على رفع لقب طفلي وعمره وتقدمه إلى حسابي.|बच्चे का उपनाम, उम्र और प्रगति मेरे खाते में अपलोड करने की सहमति है।
+email|ইমেইল|Email|البريد الإلكتروني|ईमेल
+password|পাসওয়ার্ড|Password|كلمة المرور|पासवर्ड
+signIn|লগইন|Sign in|تسجيل الدخول|लॉगिन
+signUp|নতুন অ্যাকাউন্ট|Create account|إنشاء حساب|नया खाता
+signOut|লগআউট|Sign out|تسجيل الخروج|लॉगआउट
+resetPassword|পাসওয়ার্ড রিসেট|Reset password|إعادة تعيين كلمة المرور|पासवर्ड रीसेट
+resetSent|অ্যাকাউন্ট থাকলে রিসেট ইমেইল পাঠানো হয়েছে|If the account exists, a reset email was sent|إن كان الحساب موجودًا فقد أُرسلت رسالة|खाता मौजूद है तो रीसेट ईमेल भेजा गया
+authFailed|ইমেইল, পাসওয়ার্ড ও ইন্টারনেট দেখে আবার চেষ্টা করুন|Check the email, password and internet connection|تحقق من البريد وكلمة المرور والاتصال|ईमेल, पासवर्ड और इंटरनेट जाँचें
+syncNow|এখন সিঙ্ক করুন|Sync now|مزامنة الآن|अभी सिंक करें
+synced|সিঙ্ক হয়েছে|Synced|تمت المزامنة|सिंक हो गया
+syncFailed|সিঙ্ক হয়নি, পরে আবার চেষ্টা হবে|Sync did not finish. It will retry later.|لم تكتمل المزامنة وستُعاد لاحقًا.|सिंक नहीं हुआ, बाद में फिर कोशिश होगी
+pending|{{n}}টি অপেক্ষায়|{{n}} waiting to sync|{{n}} في الانتظار|{{n}} बाकी
+deleteAccount|অ্যাকাউন্ট ও ক্লাউডের তথ্য মুছুন|Delete account and cloud data|حذف الحساب وبيانات السحابة|खाता और क्लाउड डेटा हटाएँ
+deleteAccountConfirm|ক্লাউডের সব তথ্য স্থায়ীভাবে মুছে যাবে। পাসওয়ার্ড দিয়ে নিশ্চিত করুন।|All cloud data will be permanently deleted. Confirm with your password.|ستُحذف كل بيانات السحابة نهائيًا. أكّد بكلمة المرور.|क्लाउड का सारा डेटा हमेशा के लिए हट जाएगा। पासवर्ड से पुष्टि करें।
+deleteChildConfirm|{{name}}-এর প্রোফাইল, অগ্রগতি ও আঁকা স্থায়ীভাবে মুছে যাবে।|{{name}}'s profile, progress and drawings will be permanently deleted.|سيُحذف ملف {{name}} وتقدمه ورسوماته نهائيًا.|{{name}} की प्रोफ़ाइल, प्रगति और चित्र हमेशा के लिए हट जाएँगे।
+about|পরিচিতি ও সাহায্য|About & help|حول ومساعدة|परिचय और मदद
+aboutBody|১–১০ বছরের শিশুদের জন্য চার ভাষার শেখার অ্যাপ।|A four-language learning app for children aged 1–10.|تطبيق تعليمي بأربع لغات للأطفال من 1 إلى 10 سنوات.|1–10 साल के बच्चों के लिए चार भाषाओं का सीखने का ऐप।
+privacy|গোপনীয়তা|Privacy|الخصوصية|गोपनीयता
+privacyBody|বিজ্ঞাপন, চ্যাট, লোকেশন বা মাইক্রোফোন নেই। তথ্য এই ডিভাইসে থাকে, আপনি চাইলে তবেই নিজের অ্যাকাউন্টে যায়।|No ads, chat, location or microphone. Data stays on this device and goes to your account only if you choose.|لا إعلانات ولا دردشة ولا موقع ولا ميكروفون. تبقى البيانات على الجهاز ولا تُرفع إلا باختيارك.|विज्ञापन, चैट, लोकेशन या माइक नहीं। डेटा डिवाइस पर रहता है और आपके चुनने पर ही आपके खाते में जाता है।
+help|সাহায্য|Help|مساعدة|मदद
+helpBody|কণ্ঠ না শোনা গেলে ডিভাইসের টেক্সট-টু-স্পিচ সেটিংসে ভাষাটি যোগ করুন। ছোট শিশুদের সাথে বসে খেলুন।|If you hear no voice, add the language in the device's text-to-speech settings. Play together with younger children.|إن لم تسمع صوتًا فأضف اللغة في إعدادات تحويل النص إلى كلام. العب مع الأطفال الصغار.|आवाज़ न आए तो डिवाइस की टेक्स्ट-टू-स्पीच सेटिंग में भाषा जोड़ें। छोटे बच्चों के साथ बैठकर खेलें।
+parentHelp|ছোটদের সাথে: ছবি ছুঁয়ে একসাথে নাম বলুন|With little ones: tap pictures and say the names together|مع الصغار: المسوا الصور وقولوا الأسماء معًا|छोटों के साथ: चित्र छूकर साथ में नाम बोलें
+i_copy|বর্ণটি দেখো, তারপর নিজে লেখো|Look at the letter, then write it yourself|انظر إلى الحرف ثم اكتبه بنفسك|अक्षर देखो, फिर खुद लिखो

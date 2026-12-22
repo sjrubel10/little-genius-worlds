@@ -1,0 +1,133 @@
+/**
+ * Short effects and recorded speech use expo-audio. The device's own voice is only used for texts
+ * without a recording (Arabic, and content downloaded later).
+ */
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import * as Speech from 'expo-speech';
+import { speechLocale } from '../../core/text';
+import type { Lang } from '../../types';
+import { voices } from './voices';
+
+const files = {
+  tap: require('../../assets/sounds/tap.wav') as number,
+  correct: require('../../assets/sounds/correct.wav') as number,
+  correct2: require('../../assets/sounds/correct2.wav') as number,
+  correct3: require('../../assets/sounds/correct3.wav') as number,
+  dance: require('../../assets/sounds/dance.wav') as number,
+  retry: require('../../assets/sounds/retry.wav') as number,
+  win: require('../../assets/sounds/win.wav') as number,
+  pop: require('../../assets/sounds/pop.wav') as number,
+};
+type File = keyof typeof files;
+export type Sound = Exclude<File, 'correct2' | 'correct3'>;
+const PRAISE: File[] = ['correct', 'correct2', 'correct3'];
+let praise = 0;
+
+export const audioPrefs = { effects: true, voice: true };
+const players: Partial<Record<File, AudioPlayer>> = {};
+
+export function initAudio() {
+  setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
+}
+
+export function play(name: Sound) {
+  if (!audioPrefs.effects) return;
+  try {
+    const file = name === 'correct' ? PRAISE[praise++ % PRAISE.length]! : name;
+    // Players are created on first use, so startup stays fast.
+    const p = (players[file] ??= createAudioPlayer(files[file]));
+    p.seekTo(0).catch(() => undefined);
+    p.play();
+  } catch {
+    // A missing sound must never interrupt a lesson.
+  }
+}
+
+let missing: (lang: Lang) => void = () => undefined;
+export const onVoiceMissing = (cb: typeof missing) => { missing = cb; };
+
+const known = new Map<Lang, boolean>();
+async function hasVoice(lang: Lang) {
+  if (known.get(lang)) return true;
+  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+  // An empty list means "unknown" on some devices, so the engine is still given a chance.
+  const iso3: Record<Lang, string> = { bn: 'ben', en: 'eng', ar: 'ara', hi: 'hin' };
+  const ok = voices.length === 0 || voices.some((v) => {
+    const code = v.language.toLowerCase();
+    return code.startsWith(lang) || code.startsWith(iso3[lang]);
+  });
+  known.set(lang, ok);
+  return ok;
+}
+
+/** A little brighter than the device's adult voice, but not so high that the words become unclear. */
+const PITCH = 1.1;
+
+let speaker: AudioPlayer | null = null;
+let endRecording: (() => void) | null = null;
+/** Plays one recording. Resolves true when it reached its end. */
+function playRecording(file: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const player = createAudioPlayer(file);
+    speaker = player;
+    let over = false;
+    const end = (finished: boolean) => {
+      if (over) return;
+      over = true;
+      clearTimeout(limit);
+      listener.remove();
+      if (speaker === player) { speaker = null; endRecording = null; }
+      player.remove();
+      resolve(finished);
+    };
+    // A file that cannot be played must not block a poem or story for ever.
+    const limit = setTimeout(() => end(false), 20000);
+    const listener = player.addListener('playbackStatusUpdate', (s) => { if (s.didJustFinish) end(true); else if (s.error) end(false); });
+    endRecording = () => end(false);
+    player.play();
+  });
+}
+/** The files for a text, or null if a part of it has no recording. "A. Apple" is the letter and then the word. */
+function recordingsOf(text: string, lang: Lang): number[] | null {
+  const known = voices[lang];
+  if (!known) return null;
+  if (known[text] !== undefined) return [known[text]];
+  const parts = text.split('. ').map((p) => known[p]);
+  return parts.length > 1 && parts.every((p) => p !== undefined) ? parts : null;
+}
+
+let turn = 0;
+/** Speaks and resolves true when finished, false when interrupted or unavailable. */
+export async function say(text: string, lang: Lang, rate = 0.85): Promise<boolean> {
+  const mine = ++turn;
+  await Speech.stop().catch(() => undefined);
+  endRecording?.();
+  if (mine !== turn || !audioPrefs.voice) return false;
+  const files = recordingsOf(text, lang);
+  if (files) {
+    try {
+      for (const f of files) if (!(await playRecording(f)) || mine !== turn) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  if (!(await hasVoice(lang))) {
+    missing(lang);
+    return false;
+  }
+  if (mine !== turn) return false;
+  return new Promise((resolve) => {
+    Speech.speak(text, {
+      language: speechLocale[lang], rate, pitch: PITCH,
+      onDone: () => resolve(mine === turn),
+      onStopped: () => resolve(false),
+      onError: () => resolve(false),
+    });
+  });
+}
+export function hush() {
+  turn++;
+  endRecording?.();
+  Speech.stop().catch(() => undefined);
+}

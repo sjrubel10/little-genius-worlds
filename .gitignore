@@ -39,3 +39,10 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Firebase emulator
+*-debug.log
+.firebase/
+
+# Voice building: downloads and models
+voice-cache/

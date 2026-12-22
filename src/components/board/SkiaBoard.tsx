@@ -1,0 +1,103 @@
+/** Drawing surface. Points are stored in a 100-wide box, so art looks the same on every screen. */
+/* eslint-disable react-hooks/refs -- gesture callbacks run on touch, never while rendering */
+import { Canvas, Circle, DashPathEffect, Group, Path } from '@shopify/react-native-skia';
+import { useMemo, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { C } from '../../constants/theme';
+import { lineLength, pointAlong, strokeStarts, toSvgPath, type Guide } from '../../core/tracing';
+import type { Stroke } from '../../database/repositories';
+import type { Point } from '../../types';
+import { Txt } from '../ui';
+
+export interface BoardProps {
+  /** Rendered width in pixels; the height follows from `ratio`. */
+  size: number;
+  ratio?: number;
+  strokes: Stroke[];
+  onStroke(s: Stroke): void;
+  color: string;
+  width: number;
+  erase?: boolean;
+  guide?: Guide | null;
+  /** Outline drawn above the paint (coloring pages). */
+  outline?: string[];
+  label: string;
+}
+
+export default function SkiaBoard({ size, ratio = 1, strokes, onStroke, color, width, erase, guide, outline, label }: BoardProps) {
+  const [live, setLive] = useState<Point[]>([]);
+  const points = useRef<Point[]>([]);
+  const k = size / 100;
+
+  const gesture = useMemo(() => {
+    const at = (x: number, y: number): Point => [
+      Math.round(Math.max(0, Math.min(100, x / k)) * 10) / 10, Math.round(Math.max(0, Math.min(100 * ratio, y / k)) * 10) / 10,
+    ];
+    return Gesture.Pan().runOnJS(true).minDistance(0).maxPointers(1)
+      .onBegin((e) => { points.current = [at(e.x, e.y)]; setLive(points.current); })
+      .onUpdate((e) => {
+        const p = at(e.x, e.y);
+        const last = points.current.at(-1);
+        // Skipping tiny moves keeps long strokes light on slow phones.
+        if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 0.7) return;
+        points.current = [...points.current, p];
+        setLive(points.current);
+      })
+      .onFinalize(() => {
+        if (points.current.length) onStroke({ color, width, ...(erase ? { erase: true } : {}), points: points.current });
+        points.current = [];
+        setLive([]);
+      });
+  }, [k, ratio, color, width, erase, onStroke]);
+
+  const done = useMemo(() => strokes.map((s) => ({ ...s, d: toSvgPath(s.points) })), [strokes]);
+  const starts = useMemo(() => (guide?.ordered ? strokeStarts(guide.strokes) : []), [guide]);
+  const guideLines = useMemo(() => guide?.strokes.map((s) => toSvgPath(s)) ?? [], [guide]);
+
+  return (
+    <GestureDetector gesture={gesture}>
+      <View accessible accessibilityLabel={label} testID="board" style={[styles.board, { width: size, height: size * ratio }]}>
+        <Canvas style={{ width: size, height: size * ratio }}>
+          <Group transform={[{ scale: k }]}>
+            {guideLines.map((d, i) => <Path key={`w${i}`} path={d} style="stroke" strokeWidth={13} strokeCap="round" strokeJoin="round" color="#E8E2FA" />)}
+            {guideLines.map((d, i) => (
+              <Path key={`d${i}`} path={d} style="stroke" strokeWidth={1.6} strokeCap="round" color={C.purple}><DashPathEffect intervals={[0.1, 4.5]} /></Path>
+            ))}
+            {/* Its own layer, so the eraser removes ink but not the guide. */}
+            <Group layer>
+              {done.map((s, i) => (
+                <Path key={i} path={s.d} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color={s.color} blendMode={s.erase ? 'clear' : 'srcOver'} />
+              ))}
+              {live.length > 0 && <Path path={toSvgPath(live)} style="stroke" strokeWidth={width} strokeCap="round" strokeJoin="round" color={color} blendMode={erase ? 'clear' : 'srcOver'} />}
+            </Group>
+            {outline?.map((d, i) => <Path key={`o${i}`} path={d} style="stroke" strokeWidth={1.6} strokeCap="round" strokeJoin="round" color={C.ink} />)}
+            {starts.map(({ at: p }, i) => <Circle key={`c${i}`} cx={p[0]} cy={p[1]} r={4.6} color={i === 0 ? C.green : '#A08BE8'} />)}
+            {guide?.ordered && guide.strokes.map((s, i) => <Path key={`a${i}`} path={arrow(s, starts[i]?.skip ?? 0)} style="stroke" strokeWidth={1.8} strokeCap="round" strokeJoin="round" color={C.purpleDark} />)}
+          </Group>
+        </Canvas>
+        {starts.map(({ at: p }, i) => (
+          <View key={i} pointerEvents="none" style={{ position: 'absolute', left: (p[0] - 5) * k, top: (p[1] - 5) * k, width: 10 * k, height: 10 * k, alignItems: 'center', justifyContent: 'center' }}>
+            <Txt size={13} color={C.white} center>{i + 1}</Txt>
+          </View>
+        ))}
+      </View>
+    </GestureDetector>
+  );
+}
+
+/** Small arrow head a little way along the stroke, showing which way to go. */
+function arrow(s: Point[], skip: number) {
+  const tipAt = Math.min(lineLength(s), 16 + skip);
+  if (tipAt < 8 + skip) return '';
+  const tip = pointAlong(s, tipAt);
+  const before = pointAlong(s, tipAt - 3);
+  const len = Math.hypot(tip[0] - before[0], tip[1] - before[1]) || 1;
+  const [ux, uy] = [(tip[0] - before[0]) / len, (tip[1] - before[1]) / len];
+  const wing = (turn: number): Point => [tip[0] - 4 * (ux * Math.cos(turn) - uy * Math.sin(turn)), tip[1] - 4 * (ux * Math.sin(turn) + uy * Math.cos(turn))];
+  return toSvgPath([wing(0.6), tip, wing(-0.6)]);
+}
+
+const styles = StyleSheet.create({
+  board: { alignSelf: 'center', backgroundColor: 'transparent', borderRadius: 26, overflow: 'hidden', borderWidth: 0 },
+});

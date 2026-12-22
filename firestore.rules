@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isParent(uid) { return request.auth != null && request.auth.uid == uid; }
+    function isAdmin() { return request.auth != null && request.auth.token.get('admin', false) == true; }
+    function hasConsent(uid) { return exists(/databases/$(database)/documents/parents/$(uid)); }
+    function alive(uid, childId) { return !exists(/databases/$(database)/documents/parents/$(uid)/tombstones/$(childId)); }
+    function stamped() { return request.resource.data.syncedAt == request.time; }
+    function whole(v, lo, hi) { return v is int && v >= lo && v <= hi; }
+    function text(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function lang(v) { return v in ['bn', 'en', 'ar', 'hi']; }
+
+    // A parent reaches only their own tree. Admins get no access to children's data.
+    match /parents/{uid} {
+      allow read, delete: if isParent(uid);
+      allow create, update: if isParent(uid)
+        && request.resource.data.keys().hasOnly(['consentVersion', 'consentAt'])
+        && whole(request.resource.data.consentVersion, 1, 1000)
+        && request.resource.data.consentAt == request.time;
+
+      match /children/{id} {
+        allow read, delete: if isParent(uid);
+        allow create, update: if isParent(uid) && hasConsent(uid) && alive(uid, id) && stamped() && validChild(request.resource.data, uid, id);
+      }
+      match /progress/{id} {
+        allow read, delete: if isParent(uid);
+        allow create: if isParent(uid) && hasConsent(uid) && alive(uid, request.resource.data.childId) && stamped() && validProgress(request.resource.data, id);
+        // Achievements never go backwards.
+        allow update: if isParent(uid) && alive(uid, request.resource.data.childId) && stamped() && validProgress(request.resource.data, id)
+          && request.resource.data.childId == resource.data.childId
+          && request.resource.data.score >= resource.data.score
+          && !(resource.data.status == 'completed' && request.resource.data.status != 'completed');
+      }
+      match /gameResults/{id} {
+        allow read, delete: if isParent(uid);
+        allow create, update: if isParent(uid) && hasConsent(uid) && alive(uid, request.resource.data.childId) && stamped() && validGame(request.resource.data, id);
+      }
+      match /rewards/{id} {
+        allow read, delete: if isParent(uid);
+        allow create, update: if isParent(uid) && hasConsent(uid) && alive(uid, request.resource.data.childId) && stamped() && validReward(request.resource.data, id);
+      }
+      match /tombstones/{id} {
+        allow read, delete: if isParent(uid);
+        allow create, update: if isParent(uid) && stamped() && request.resource.data.keys().hasOnly(['syncedAt']);
+      }
+    }
+    function validChild(d, uid, id) {
+      return d.keys().hasOnly(['id', 'parentId', 'nickname', 'age', 'avatar', 'learningLang', 'createdAt', 'updatedAt', 'syncedAt'])
+        && d.id == id && d.parentId == uid && text(d.nickname, 20) && whole(d.age, 1, 10) && text(d.avatar, 16) && lang(d.learningLang)
+        && d.createdAt is number && d.updatedAt is number;
+    }
+    function validProgress(d, id) {
+      return d.keys().hasOnly(['id', 'childId', 'lessonId', 'status', 'score', 'timeSpent', 'lastPosition', 'updatedAt', 'syncedAt'])
+        && d.id == id && id == d.childId + ':' + d.lessonId && text(d.lessonId, 100) && d.status in ['in_progress', 'completed']
+        && whole(d.score, 0, 100) && whole(d.timeSpent, 0, 100000000) && whole(d.lastPosition, 0, 10000) && d.updatedAt is number;
+    }
+    function validGame(d, id) {
+      return d.keys().hasOnly(['id', 'childId', 'gameId', 'level', 'score', 'duration', 'completedAt', 'syncedAt'])
+        && d.id == id && text(d.childId, 64) && text(d.gameId, 64) && whole(d.level, 1, 5) && whole(d.score, 0, 100)
+        && whole(d.duration, 0, 1000000) && d.completedAt is number;
+    }
+    function validReward(d, id) {
+      return d.keys().hasOnly(['id', 'childId', 'type', 'name', 'points', 'earnedAt', 'syncedAt'])
+        && d.id == id && text(d.childId, 64) && d.type in ['star', 'badge', 'certificate'] && text(d.name, 100) && whole(d.points, 0, 3) && d.earnedAt is number;
+    }
+
+    // Learning content holds no personal data. Only published packs are public.
+    match /contentPacks/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

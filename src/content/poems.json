@@ -1,0 +1,13 @@
+{"version":1,"license":"Original text written for Little Genius World","poems":[
+{"id":"bn-p1","language":"bn","ageMin":1,"ageMax":6,"emoji":"🐘","color":"#E1F1FF","title":"হাতির নাচ","lines":["দুলে দুলে হাতি নাচে,","মাথার উপর পাতা আছে।","শুঁড়টি তোলে আকাশ পানে,","বন্ধু ডাকে গানে গানে।"]},
+{"id":"bn-p2","language":"bn","ageMin":4,"ageMax":8,"emoji":"🌧️","color":"#DDF7EA","title":"বৃষ্টি এলো","lines":["টাপুর টুপুর বৃষ্টি ঝরে,","কাগজের নৌকা নাচে জলে।","ব্যাঙের দল গান ধরে,","আমরা হাসি জানালা খুলে।"]},
+{"id":"bn-p3","language":"bn","ageMin":5,"ageMax":10,"emoji":"📖","color":"#FFE5A8","title":"আমার বই","lines":["বইয়ের পাতায় ছবি আঁকা,","নদী পাহাড় আকাশ ফাঁকা।","পড়তে পড়তে ঘুরে আসি,","বইকে আমি ভালোবাসি।"]},
+{"id":"en-p1","language":"en","ageMin":1,"ageMax":6,"emoji":"🦁","color":"#FFE5A8","title":"Leo Says Hello","lines":["Leo Lion lifts his paw,","Says hello with a tiny roar.","Clap your hands and stamp your feet,","Smile at every friend you meet!"]},
+{"id":"en-p2","language":"en","ageMin":4,"ageMax":8,"emoji":"🌙","color":"#E1F1FF","title":"Sleepy Moon","lines":["Sleepy moon up in the sky,","Watching little clouds go by.","Close your eyes and count to ten,","Soon the sun will shine again."]},
+{"id":"en-p3","language":"en","ageMin":5,"ageMax":10,"emoji":"🌱","color":"#DDF7EA","title":"One Small Seed","lines":["One small seed beneath the ground,","Sleeping there without a sound.","Rain came down and sun came too,","Up it popped and grew and grew!"]},
+{"id":"ar-p1","language":"ar","ageMin":1,"ageMax":6,"emoji":"🐻","color":"#FFE8D9","title":"الدب الصغير","lines":["دبٌّ صغيرٌ في الغابة","يلعب تحت السحابة","يضحك يقفز ويدور","بين الورد وبين الزهور"]},
+{"id":"ar-p2","language":"ar","ageMin":4,"ageMax":8,"emoji":"☀️","color":"#FFE5A8","title":"صباح الخير","lines":["صباح الخير يا شمس","صباح الخير يا طير","اليوم يومٌ جميل","فيه الحب وفيه الخير"]},
+{"id":"ar-p3","language":"ar","ageMin":5,"ageMax":10,"emoji":"📚","color":"#DDF7EA","title":"كتابي","lines":["كتابي كتابي صديقي الجميل","معك أسافر سفرًا طويل","أقرأ حرفًا أقرأ كلمة","وأصعد في العلم نجمةً نجمة"]},
+{"id":"hi-p1","language":"hi","ageMin":1,"ageMax":6,"emoji":"🐰","color":"#FFE8D9","title":"मिमी खरगोश","lines":["मिमी खरगोश उछलकर आई,","लाल गाजर साथ में लाई।","कान हिलाए, नाच दिखाए,","सबके मन को खूब भाए।"]},
+{"id":"hi-p2","language":"hi","ageMin":4,"ageMax":8,"emoji":"🦋","color":"#E1F1FF","title":"रंगीली तितली","lines":["रंगीली तितली उड़ती जाए,","फूलों से वो बातें बनाए।","पंख हिलाकर कहती है,","खुशियाँ सबमें रहती हैं।"]},
+{"id":"hi-p3","language":"hi","ageMin":5,"ageMax":10,"emoji":"🌳","color":"#DDF7EA","title":"पेड़ हमारे साथी","lines":["पेड़ हमारे साथी हैं,","ठंडी छाया लाते हैं।","मीठे-मीठे फल देकर,","सबको पास बुलाते हैं।"]}]}
