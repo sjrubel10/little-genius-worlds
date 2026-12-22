@@ -15,6 +15,7 @@ import { useApp } from '../stores/app';
 import type { Lang, MascotState } from '../types';
 import { hasIcon, Icon, Star } from './Art';
 import { Mascot } from './Mascot';
+import { PHOTOS } from './photos';
 import { PICTURES } from './pictures';
 import { Backdrop, SceneName, useCalm } from './Scene';
 
@@ -53,8 +54,16 @@ export function Txt({ children, size = 18, color = C.ink, body, center, lines, s
   );
 }
 
-/** A big 3D picture for the emoji when we ship one; otherwise the emoji in the system font. */
-export const Emoji = ({ children, size = 40, style }: { children: string; size?: number; style?: StyleProp<TextStyle> }) => {
+/**
+ * A word's real photo (`photo`: its id) when we ship one, shown round; else a big 3D picture for the emoji;
+ * else the emoji in the system font.
+ */
+export const Emoji = ({ children, size = 40, style, photo }: { children: string; size?: number; style?: StyleProp<TextStyle>; photo?: string }) => {
+  const real = photo ? PHOTOS[photo] : undefined;
+  if (real) {
+    const side = Math.round(size * 1.25);
+    return <Image source={real} accessibilityIgnoresInvertColors style={{ width: side, height: side, borderRadius: side / 2, alignSelf: 'center' }} resizeMode="cover" />;
+  }
   const picture = PICTURES[children.replace(/\uFE0F/g, '')];
   if (picture) {
     const side = Math.round(size * 1.2);

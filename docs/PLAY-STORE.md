@@ -50,7 +50,7 @@ Free options: Google Sites (paste the text), GitHub Pages, or a shared page.
 - No ads SDK, no analytics SDK, no advertising ID (`com.google.android.gms.permission.AD_ID` is blocked)
 - No camera, microphone, location, contacts or storage permissions (all blocked in `app.json`)
 - No links leaving the app in the children's area; parent area behind a hold-to-open gate
-- Content suitable for ages 1–10; all pictures are drawn in code, sounds are generated, Bengali recordings are CC0
+- Content suitable for ages 1–10; pictures are drawn in code, Fluent 3D (MIT) or free Wikimedia Commons photos (credited in the app), sounds are generated, Bengali recordings are CC0 or CC BY-SA 4.0 (credited in the app)
 
 ## 5. Data safety form
 | Question | Answer |

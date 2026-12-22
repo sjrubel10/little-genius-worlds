@@ -19,6 +19,8 @@ export interface DeckCard {
   face: ReactNode;
   /** Small face for the grid and the quiz answers. */
   tile: ReactNode;
+  /** Quiz answer: the picture alone, so the written name does not give the answer away. Defaults to the tile. */
+  pick?: ReactNode;
   speak(): Promise<boolean>;
   /** Says the quiz question ("Which one is A?"). */
   ask(): Promise<boolean>;
@@ -164,7 +166,7 @@ function MiniQuiz({ cards, target, options, onDone }: { cards: DeckCard[]; targe
                 backgroundColor: good ? '#B9F2D3' : C.white, borderWidth: 4, borderBottomWidth: 9,
                 borderColor: good ? C.green : DECK_COLORS[(n * 3) % DECK_COLORS.length], opacity: wrong.includes(i) ? 0.35 : 1,
               }}>
-              {cards[i]!.tile}
+              {cards[i]!.pick ?? cards[i]!.tile}
             </Tap>
           );
         })}

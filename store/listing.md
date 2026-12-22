@@ -42,7 +42,7 @@ SAFE BY DESIGN
 • No account needed; everything stays on this device
 • No location, contacts, camera or microphone access
 
-Bengali words are spoken by real native speakers (Lingua Libre, CC0).
+Bengali words are spoken by real native speakers (Lingua Libre; CC0 and CC BY-SA 4.0).
 
 ### বাংলা
 লিটল জিনিয়াস ওয়ার্ল্ড ১ থেকে ১০ বছরের শিশুদের জন্য একটি রঙিন, আনন্দের শেখার জগৎ। হাতি এলি আর তার বন্ধুরা ছোট ছোট খেলার মতো কাজের মধ্য দিয়ে আপনার সন্তানকে শেখায়।
@@ -73,7 +73,7 @@ Bengali words are spoken by real native speakers (Lingua Libre, CC0).
 • কোনো অ্যাকাউন্ট লাগে না — সব তথ্য এই ডিভাইসেই থাকে
 • লোকেশন, কন্টাক্ট, ক্যামেরা বা মাইক্রোফোনের অনুমতি নেই
 
-বাংলা শব্দগুলো আসল বাঙালি কণ্ঠে রেকর্ড করা (Lingua Libre, CC0)।
+বাংলা শব্দগুলো আসল বাঙালি কণ্ঠে রেকর্ড করা (Lingua Libre; CC0 ও CC BY-SA 4.0)।
 
 ## Graphics (files in this folder)
 | Field | File |

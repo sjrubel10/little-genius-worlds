@@ -9,11 +9,13 @@ import hi from './alphabet.hi.json';
 import poemsJson from './poems.json';
 import sentencesJson from './sentences.json';
 import storiesJson from './stories.json';
+import photoCredits from './photo-credits.json';
 import vocabJson from './vocabulary.json';
 
 export interface Letter { char: string; sound: string; word: string; emoji: string; meaning: string }
 export interface LetterGroup { id: string; title: string; letters: Letter[] }
-export interface Word { id: string; emoji: string; category: string; text: Localized }
+/** `photo` is set when a real photo is shipped for the word (scripts/build-photos.mjs); the emoji stands in elsewhere. */
+export interface Word { id: string; emoji: string; category: string; text: Localized; photo?: string }
 export interface Sentence { id: string; level: number; text: string; en: string }
 export interface QuizItem { id: string; ageMin: number; q: string; o: string[]; a: number }
 
@@ -36,7 +38,7 @@ export const alphabets: Record<Lang, LetterGroup[]> = {
 export const lettersOf = (l: Lang) => alphabets[l].flatMap((g) => g.letters);
 
 export const words: Word[] = vocabJson.words.map((c) => ({
-  id: c[0]!, emoji: c[1]!, category: c[2]!, text: localized(c, 3),
+  id: c[0]!, emoji: c[1]!, category: c[2]!, text: localized(c, 3), ...(c[0]! in photoCredits ? { photo: c[0]! } : {}),
 }));
 export const wordById = (id: string) => words.find((w) => w.id === id);
 export const categories = [...new Set(words.map((w) => w.category))];

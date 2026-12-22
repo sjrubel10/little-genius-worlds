@@ -65,6 +65,10 @@ cat_things|জিনিসপত্র|Things|الأشياء|चीज़ें
 cat_travel|যানবাহন|Vehicles|المركبات|वाहन
 cat_food|খাবার|Food|الطعام|खाना
 cat_body|শরীর|Body|الجسم|शरीर
+cat_fish|মাছ|Fish|الأسماك|मछलियाँ
+cat_flowers|ফুল|Flowers|الزهور|फूल
+cat_family|পরিবার|Family|العائلة|परिवार
+cat_computer|কম্পিউটার|Computer|الحاسوب|कंप्यूटर
 findIt|কোনটা? ছুঁয়ে দেখাও!|Which one? Tap it!|أيّها؟ المسه!|कौन सा? छूकर बताओ!
 colorThings|এই রঙের জিনিস|Things of this colour|أشياء بهذا اللون|इस रंग की चीज़ें
 sentences|বাক্য|Sentences|الجمل|वाक्य
@@ -228,6 +232,7 @@ aboutBody|১–১০ বছরের শিশুদের জন্য চা
 privacy|গোপনীয়তা|Privacy|الخصوصية|गोपनीयता
 privacyBody|বিজ্ঞাপন, চ্যাট, লোকেশন বা মাইক্রোফোন নেই। তথ্য এই ডিভাইসে থাকে, আপনি চাইলে তবেই নিজের অ্যাকাউন্টে যায়।|No ads, chat, location or microphone. Data stays on this device and goes to your account only if you choose.|لا إعلانات ولا دردشة ولا موقع ولا ميكروفون. تبقى البيانات على الجهاز ولا تُرفع إلا باختيارك.|विज्ञापन, चैट, लोकेशन या माइक नहीं। डेटा डिवाइस पर रहता है और आपके चुनने पर ही आपके खाते में जाता है।
 help|সাহায্য|Help|مساعدة|मदद
+credits|কৃতজ্ঞতা|Credits|شكر وتقدير|आभार
 helpBody|কণ্ঠ না শোনা গেলে ডিভাইসের টেক্সট-টু-স্পিচ সেটিংসে ভাষাটি যোগ করুন। ছোট শিশুদের সাথে বসে খেলুন।|If you hear no voice, add the language in the device's text-to-speech settings. Play together with younger children.|إن لم تسمع صوتًا فأضف اللغة في إعدادات تحويل النص إلى كلام. العب مع الأطفال الصغار.|आवाज़ न आए तो डिवाइस की टेक्स्ट-टू-स्पीच सेटिंग में भाषा जोड़ें। छोटे बच्चों के साथ बैठकर खेलें।
 parentHelp|ছোটদের সাথে: ছবি ছুঁয়ে একসাথে নাম বলুন|With little ones: tap pictures and say the names together|مع الصغار: المسوا الصور وقولوا الأسماء معًا|छोटों के साथ: चित्र छूकर साथ में नाम बोलें
 i_copy|বর্ণটি দেখো, তারপর নিজে লেখো|Look at the letter, then write it yourself|انظر إلى الحرف ثم اكتبه بنفسك|अक्षर देखो, फिर खुद लिखो

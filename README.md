@@ -65,5 +65,6 @@ Without this step the app says the cloud is not set up, and everything else work
 ## Pictures and voices
 
 - Big 3D pictures: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence), made small (192 px WebP) by `node scripts/build-pictures.mjs`. The script finds every emoji used in `app/` and `src/` and writes `src/components/pictures.ts`; an emoji without a picture is shown in the system font.
+- Real photos for words with no fitting 3D picture (ইলিশ, কদম, কামরাঙা …): Wikimedia Commons, free licences only, 256 px WebP. `scripts/photos.json` names the Wikipedia article (or Commons file) per word; `node scripts/build-photos.mjs` (needs `VOICE_CONTACT`) downloads them and writes `src/components/photos.ts` and `src/content/photo-credits.json`, which the parent's About page shows. Set `SHEET` to a PNG path to check all photos by eye. A test makes sure no two words show the same picture.
 - Bengali voice: see [docs/VOICES.md](docs/VOICES.md).
 - Letters, words and colours play by themselves: the card is said slowly ("A … for Apple"), a short pause, then the next card; after five cards a small "which one?" game. `src/components/Deck.tsx`.

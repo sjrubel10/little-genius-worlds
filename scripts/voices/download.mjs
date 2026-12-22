@@ -1,5 +1,5 @@
 /**
- * Downloads recordings of Bengali words made by native speakers for Lingua Libre (Wikimedia Commons, CC0).
+ * Downloads recordings of Bengali words made by native speakers for Lingua Libre (Wikimedia Commons, CC0 or CC BY-SA).
  * The list of files is in lingualibre-bn.json.
  *
  * Wikimedia asks automated downloads to say who is asking, so set a contact first:

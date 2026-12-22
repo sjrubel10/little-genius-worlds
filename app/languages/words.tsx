@@ -29,11 +29,12 @@ export default function Words() {
     label: w.text[lang],
     speak: () => say(w.text[lang], lang, 0.7),
     ask: () => say(w.text[lang], lang, 0.7),
-    tile: <View style={{ alignItems: 'center' }}><Emoji size={50}>{w.emoji}</Emoji><Txt center size={15} lines={1}>{w.text[lang]}</Txt></View>,
+    pick: <Emoji photo={w.photo} size={64}>{w.emoji}</Emoji>,
+    tile: <View style={{ alignItems: 'center' }}><Emoji photo={w.photo} size={50}>{w.emoji}</Emoji><Txt center size={15} lines={1}>{w.text[lang]}</Txt></View>,
     face: (
       <>
         <View style={{ width: 210, height: 210, borderRadius: 105, backgroundColor: 'rgba(255,255,255,0.95)', alignItems: 'center', justifyContent: 'center' }}>
-          <Emoji size={140}>{w.emoji}</Emoji>
+          <Emoji photo={w.photo} size={148}>{w.emoji}</Emoji>
         </View>
         <Txt center size={46} color={C.white}>{w.text[lang]}</Txt>
         {uiLang !== lang ? <Txt body center size={18} color={C.white}>{w.text[uiLang]}</Txt> : null}

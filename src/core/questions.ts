@@ -5,7 +5,8 @@ import {
 import type { Lang, Level } from '../types';
 import { int, sample, shuffle, splitUnits, toDigits, type Rng } from './text';
 
-export interface Visual { text?: string; emoji?: string; color?: string; shape?: string }
+/** `photo` is a word id: its real photo is shown instead of the emoji when the app ships one. */
+export interface Visual { text?: string; emoji?: string; photo?: string; color?: string; shape?: string }
 export interface Question {
   prompt: Visual & { i18n?: { key: string; params?: Record<string, string> } };
   /** Read aloud in the learning language when the question appears. */
@@ -50,7 +51,7 @@ const TIMES_MAX: Record<Level, number> = { 1: 2, 2: 3, 3: 5, 4: 10, 5: 12 };
 
 export function countingQuestion(level: Level, lang: Lang, rng: Rng): Question {
   const n = int(rng, 1, COUNT_MAX[level]);
-  const fruit = sample(words.filter((w) => w.category === 'fruits'), 1, rng)[0]!;
+  const fruit = sample(words.filter((w) => w.category === 'fruits' && !w.photo), 1, rng)[0]!;
   return { prompt: { emoji: Array(n).fill(fruit.emoji).join(' '), i18n: { key: 'howMany' } }, ...numberOptions(n, optionCount(level), rng, lang) };
 }
 
@@ -119,13 +120,13 @@ export function mathQuestions(topic: MathTopic, level: Level, lang: Lang, rng: R
 export const pictureQuiz = (level: Level, lang: Lang, rng: Rng, n: number) =>
   many(n, () => {
     const w = sample(words, 1, rng)[0]!;
-    return { prompt: { emoji: w.emoji }, ...choose(w, words.filter((x) => x !== w), optionCount(level), rng, (x) => ({ text: x.text[lang] })) };
+    return { prompt: { emoji: w.emoji, photo: w.photo }, ...choose(w, words.filter((x) => x !== w), optionCount(level), rng, (x) => ({ text: x.text[lang] })) };
   });
 
 export const soundDetective = (level: Level, lang: Lang, rng: Rng, n: number) =>
   many(n, () => {
     const w = sample(words, 1, rng)[0]!;
-    return { prompt: { text: w.text[lang] }, speech: w.text[lang], ...choose(w, words.filter((x) => x !== w), optionCount(level), rng, (x) => ({ emoji: x.emoji })) };
+    return { prompt: { text: w.text[lang] }, speech: w.text[lang], ...choose(w, words.filter((x) => x !== w), optionCount(level), rng, (x) => ({ emoji: x.emoji, photo: x.photo })) };
   });
 
 export const animalSoundQuiz = (level: Level, lang: Lang, rng: Rng, n: number) =>
@@ -152,7 +153,7 @@ export const missingLetter = (level: Level, lang: Lang, rng: Rng, n: number) => 
     const at = int(rng, 0, parts.length - 1);
     const right = parts[at]!;
     return {
-      prompt: { emoji: w.emoji, text: parts.map((p, i) => (i === at ? '▢' : p)).join(lang === 'ar' ? ' ' : '') },
+      prompt: { emoji: w.emoji, photo: w.photo, text: parts.map((p, i) => (i === at ? '▢' : p)).join(lang === 'ar' ? ' ' : '') },
       speech: w.text[lang],
       ...choose(right, units.filter((u) => u !== right), optionCount(level), rng, (u) => ({ text: u })),
     };

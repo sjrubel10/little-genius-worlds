@@ -45,7 +45,7 @@ function VisualView({ v, big }: { v: Visual; big?: boolean }) {
   const learning = useLearningLang();
   return (
     <>
-      {v.emoji ? <Emoji size={v.emoji.length > 24 ? 30 : big ? 54 : 48}>{v.emoji}</Emoji> : null}
+      {v.emoji ? <Emoji photo={v.photo} size={v.emoji.length > 24 ? 30 : big ? 54 : 48}>{v.emoji}</Emoji> : null}
       {v.shape ? <ShapeIcon id={v.shape} size={72} /> : null}
       {v.color ? <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: v.color, borderWidth: 3, borderColor: C.line }} /> : null}
       {v.text ? <Txt center size={big ? (v.text.length > 26 ? 21 : 32) : v.text.length > 12 ? 21 : 34} style={learning === 'ar' && /[\u0600-\u06ff]/.test(v.text) ? { writingDirection: 'rtl' } : undefined}>{v.text}</Txt> : null}

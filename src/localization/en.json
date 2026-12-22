@@ -65,6 +65,10 @@
  "cat_travel": "Vehicles",
  "cat_food": "Food",
  "cat_body": "Body",
+ "cat_fish": "Fish",
+ "cat_flowers": "Flowers",
+ "cat_family": "Family",
+ "cat_computer": "Computer",
  "findIt": "Which one? Tap it!",
  "colorThings": "Things of this colour",
  "sentences": "Sentences",
@@ -228,6 +232,7 @@
  "privacy": "Privacy",
  "privacyBody": "No ads, chat, location or microphone. Data stays on this device and goes to your account only if you choose.",
  "help": "Help",
+ "credits": "Credits",
  "helpBody": "If you hear no voice, add the language in the device's text-to-speech settings. Play together with younger children.",
  "parentHelp": "With little ones: tap pictures and say the names together",
  "i_copy": "Look at the letter, then write it yourself"

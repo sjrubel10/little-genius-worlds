@@ -78,3 +78,15 @@ test('dots and stroke numbers never cover each other', () => {
     if (g.ordered) apart(strokeStarts(g.strokes).map((m) => m.at), 9, c);
   }
 });
+
+test('a picture never stands for two words, so picture quizzes have one right answer', () => {
+  // Words that share an emoji carry their own photo; at most one of them may show the bare emoji.
+  const bare = new Map<string, string[]>();
+  for (const w of words) if (!w.photo) bare.set(w.emoji, [...(bare.get(w.emoji) ?? []), w.id]);
+  expect([...bare.values()].filter((ids) => ids.length > 1)).toEqual([]);
+  expect(new Set(words.map((w) => w.id)).size).toBe(words.length);
+  for (const l of LANGS) {
+    expect(words.filter((w) => !w.text[l]?.trim()).map((w) => w.id)).toEqual([]);
+    expect(new Set(words.map((w) => w.text[l])).size).toBe(words.length);
+  }
+});
