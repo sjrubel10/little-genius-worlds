@@ -106,7 +106,11 @@ export async function say(text: string, lang: Lang, rate = 0.85): Promise<boolea
   const files = recordingsOf(text, lang);
   if (files) {
     try {
-      for (const f of files) if (!(await playRecording(f)) || mine !== turn) return false;
+      for (const [i, f] of files.entries()) {
+        // A short breath between the letter and its word: "অ ... অজগর".
+        if (i) await wait(550);
+        if (mine !== turn || !(await playRecording(f)) || mine !== turn) return false;
+      }
       return true;
     } catch {
       return false;
@@ -126,6 +130,28 @@ export async function say(text: string, lang: Lang, rate = 0.85): Promise<boolea
     });
   });
 }
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** How a teacher links a letter to its word. Bengali and Arabic use the recorded letter and word with a pause between. */
+const LINK: Record<Lang, (char: string, word: string) => string> = {
+  en: (_c, w) => `for ${w}`,
+  hi: (c, w) => `${c} से ${w}`,
+  bn: (_c, w) => w,
+  ar: (_c, w) => w,
+};
+
+/**
+ * Says a letter the way a teacher does with small children: slowly, then a pause, then the word.
+ * "A ... for Apple", "অ ... অজগর", "अ ... अ से अनार". Resolves true when all of it was said.
+ */
+export async function sayLetter(char: string, word: string, lang: Lang): Promise<boolean> {
+  if (!(await say(char, lang, 0.6))) return false;
+  const mine = turn;
+  await wait(750);
+  if (mine !== turn) return false;
+  return say(LINK[lang](char, word), lang, 0.65);
+}
+
 export function hush() {
   turn++;
   endRecording?.();

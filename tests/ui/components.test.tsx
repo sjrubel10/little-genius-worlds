@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Deck, type DeckCard } from '../../src/components/Deck';
 import { QuestionRunner } from '../../src/components/learn';
 import { ParentGate } from '../../src/components/ParentGate';
 import { Button, Screen, Txt } from '../../src/components/ui';
@@ -69,5 +70,37 @@ test('a quiz lets the child try again and scores the mistakes', async () => {
   await fireEvent.press(screen.getByRole('button', { name: 'yes' }));
   await act(async () => { jest.advanceTimersByTime(900); });
   expect(onDone.mock.calls).toEqual([[67]]);
+  jest.useRealTimers();
+});
+
+test('cards move on by themselves and a small quiz comes after five', async () => {
+  jest.useFakeTimers();
+  await setLang('en');
+  const spoken: string[] = [];
+  const cards: DeckCard[] = 'ABCDEFG'.split('').map((c) => ({
+    key: c, label: c, face: <Txt>{`big ${c}`}</Txt>, tile: <Txt>{`tile ${c}`}</Txt>,
+    speak: async () => { spoken.push(c); return true; }, ask: async () => true,
+  }));
+  const shown = jest.fn();
+  await render(<Deck cards={cards} onShow={shown} />);
+  expect(screen.getByText('big A')).toBeTruthy();
+  for (let i = 0; i < 4; i++) await act(async () => { await jest.advanceTimersByTimeAsync(2700); });
+  expect(screen.getByText('big E')).toBeTruthy();
+  expect(spoken.slice(0, 5)).toEqual(['A', 'B', 'C', 'D', 'E']);
+  await act(async () => { await jest.advanceTimersByTimeAsync(2700); });
+  expect(screen.getByTestId('mini-quiz')).toBeTruthy();
+  jest.useRealTimers();
+});
+
+test('pause keeps the same card', async () => {
+  jest.useFakeTimers();
+  await setLang('en');
+  const cards: DeckCard[] = 'AB'.split('').map((c) => ({
+    key: c, label: c, face: <Txt>{`big ${c}`}</Txt>, tile: <Txt>{c}</Txt>, speak: async () => true, ask: async () => true,
+  }));
+  await render(<Deck cards={cards} />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Pause' }));
+  await act(async () => { await jest.advanceTimersByTimeAsync(8000); });
+  expect(screen.getByText('big A')).toBeTruthy();
   jest.useRealTimers();
 });

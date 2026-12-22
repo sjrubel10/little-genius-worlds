@@ -44,7 +44,11 @@ export const categories = [...new Set(words.map((w) => w.category))];
 export const animalSounds = Object.entries(vocabJson.sounds as Record<string, string[]>).map(([id, s]) => ({
   word: wordById(id)!, sound: localized(s, 0),
 }));
-export const colors = vocabJson.colors.map((c) => ({ id: c[0]!, hex: c[1]!, name: localized(c, 2) }));
+/** Every colour with real things of that colour, so the name is remembered with a picture (red: apple, tomato, strawberry). */
+export const colors = vocabJson.colors.map((c) => ({
+  id: c[0]!, hex: c[1]!, name: localized(c, 2),
+  things: ((vocabJson.things as Record<string, string[][]>)[c[0]!] ?? []).map((x) => ({ emoji: x[0]!, name: localized(x, 1) })),
+}));
 export const shapes = vocabJson.shapes.map((c) => ({ id: c[0]!, name: localized(c, 1) }));
 
 export const sentences = sentencesJson.sentences as Record<Lang, Sentence[]>;
@@ -95,6 +99,7 @@ export function buildLessons(): Lesson[] {
   for (const lang of LANGS) {
     for (const g of alphabets[lang]) add({ id: `${lang}.alphabet.${g.id}`, lang, ageMin: 3, ageMax: 8, title: g.title, type: 'alphabet' });
     for (const c of categories) add({ id: `${lang}.vocabulary.${c}`, lang, ageMin: 1, ageMax: 10, title: c, type: 'vocabulary' });
+    add({ id: `${lang}.colors`, lang, ageMin: 1, ageMax: 8, title: 'colors', type: 'vocabulary' });
     add({ id: `${lang}.numbers`, lang, ageMin: 1, ageMax: 8, title: '1–100', type: 'numbers' });
     add({ id: `${lang}.listening`, lang, ageMin: 3, ageMax: 10, title: 'listening', type: 'listening' });
     add({ id: `${lang}.quiz`, lang, ageMin: 3, ageMax: 10, title: 'quiz', type: 'quiz' });

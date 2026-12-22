@@ -3,15 +3,21 @@ await run('learning', async (a, step) => {
   await step('set up', () => a.setUp({ age: 10 }));
   await step('words', async () => {
     await a.go('/languages/words?cat=animals');
-    for (const w of ['cat', 'dog', 'cow', 'lion', 'duck', 'sheep', 'frog', 'horse', 'elephant', 'monkey', 'bird', 'fish']) await a.tap(w, 20000);
-    await a.text(/\+3 ⭐/); await a.shot('words');
+    await a.tap('Pause', 20000); await a.shot('words');
+    await a.tap('butterfly'); await a.tap('Next');
+    await a.text(/\+3 ⭐/); await a.text(/Birds|Fruits|Vegetables|Nature/);
   });
   await step('alphabet keeps the place', async () => {
     await a.go('/alphabet/en?group=uppercase');
     await a.tap('Next', 20000); await a.tap('Next'); await a.shot('alphabet'); await a.sleep(500);
     await a.go('/alphabet/en?group=uppercase'); await a.text(/\bCat\b/, 20000);
   });
-  await step('alphabet to the end', async () => { for (let i = 0; i < 23; i++) await a.tap('Next'); await a.tap('Done'); await a.text(/Letter Explorer/); await a.shot('badge'); });
+  await step('alphabet to the end', async () => { await a.tap('Pause'); await a.tap('Z'); await a.tap('Next'); await a.text(/Letter Explorer/); await a.shot('badge'); });
+  await step('colours with real things and a small quiz', async () => {
+    await a.go('/languages/colors'); await a.text(/Things of this colour/, 20000); await a.text(/strawberry/); await a.shot('colors');
+    await a.tap('Pause'); for (let i = 0; i < 5; i++) await a.tap('Next');
+    await a.text(/Which one\? Tap it!/); await a.shot('mini-quiz');
+  });
   await step('Arabic forms', async () => { await a.go('/alphabet/ar'); await a.text(/Letter forms/, 20000); await a.tap('Next'); await a.shot('arabic-forms'); });
   await step('sentence builder', async () => {
     await a.go('/languages/sentences'); await a.find('Listen', 20000);

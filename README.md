@@ -61,3 +61,9 @@ Without this step the app says the cloud is not set up, and everything else work
 - Two devices can be used offline and synced in any order: the best score, completed state and rewards are kept.
 - Deleting a child leaves a marker in the cloud, so an old device cannot bring the data back.
 - No PIN: the parent area opens when a grown-up holds the lock for 2 seconds, so a quick tap by a small child does not open it. Drawings and writing never leave the device.
+
+## Pictures and voices
+
+- Big 3D pictures: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence), made small (192 px WebP) by `node scripts/build-pictures.mjs`. The script finds every emoji used in `app/` and `src/` and writes `src/components/pictures.ts`; an emoji without a picture is shown in the system font.
+- Bengali voice: see [docs/VOICES.md](docs/VOICES.md).
+- Letters, words and colours play by themselves: the card is said slowly ("A … for Apple"), a short pause, then the next card; after five cards a small "which one?" game. `src/components/Deck.tsx`.

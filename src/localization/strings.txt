@@ -56,6 +56,17 @@ rewards|পুরস্কার|Rewards|الجوائز|पुरस्कार
 myProfile|আমার প্রোফাইল|My profile|ملفي|मेरी प्रोफ़ाइल
 switchChild|প্রোফাইল বদলাও|Switch profile|تبديل الملف|प्रोफ़ाइल बदलो
 vocabulary|শব্দ শেখা|Words|الكلمات|शब्द
+cat_animals|পশু|Animals|الحيوانات|जानवर
+cat_birds|পাখি|Birds|الطيور|पक्षी
+cat_fruits|ফল|Fruits|الفواكه|फल
+cat_vegetables|সবজি|Vegetables|الخضروات|सब्ज़ियाँ
+cat_nature|প্রকৃতি|Nature|الطبيعة|प्रकृति
+cat_things|জিনিসপত্র|Things|الأشياء|चीज़ें
+cat_travel|যানবাহন|Vehicles|المركبات|वाहन
+cat_food|খাবার|Food|الطعام|खाना
+cat_body|শরীর|Body|الجسم|शरीर
+findIt|কোনটা? ছুঁয়ে দেখাও!|Which one? Tap it!|أيّها؟ المسه!|कौन सा? छूकर बताओ!
+colorThings|এই রঙের জিনিস|Things of this colour|أشياء بهذا اللون|इस रंग की चीज़ें
 sentences|বাক্য|Sentences|الجمل|वाक्य
 sentenceBuilder|বাক্য বানাও|Build a sentence|كوّن جملة|वाक्य बनाओ
 listening|শুনে চেনো|Listening|الاستماع|सुनो और चुनो

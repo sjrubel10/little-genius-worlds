@@ -79,7 +79,9 @@ if (tts) {
   const voice = new so.OfflineTts({ model: { vits: { model: `${m}model.onnx`, tokens: `${m}tokens.txt`, lexicon: '', dataDir: '', noiseScale: 0.4, noiseScaleW: 0.5, lengthScale: 1 }, numThreads: 2, provider: 'cpu' }, maxNumSentences: 1 });
   const ear = new so.OnlineRecognizer({ featConfig: { sampleRate: 16000, featureDim: 80 }, modelConfig: { transducer: { encoder: `${a}encoder.onnx`, decoder: `${a}decoder.onnx`, joiner: `${a}joiner.onnx` }, tokens: `${a}tokens.txt`, numThreads: 2, provider: 'cpu' } });
   for (const [text, read] of texts) {
-    if (files[text] || read.split(' ').length < 3 || [...text].length <= 2) continue;
+    // Words with no native recording are made too, but a short word must be understood almost perfectly.
+    if (files[text] || [...text].length <= 2 || /^[\d\u09e6-\u09ef]+$/.test(text)) continue;
+    const short = read.split(' ').length < 3;
     const goal = plain(read);
     let best = null;
     for (const speed of [0.85, 0.8, 0.9]) {
@@ -93,7 +95,7 @@ if (tts) {
       if (!best || e < best.e) best = { e, x };
       if (e <= 0.08) break;
     }
-    if (best.e <= 0.2) { save(text, best.x); model++; } else rejected.push(`${best.e.toFixed(2)} ${read}`);
+    if (best.e <= (short ? 0.1 : 0.2)) { save(text, best.x); model++; } else rejected.push(`${best.e.toFixed(2)} ${read}`);
   }
 } else console.log('No voice model in voice-cache/models: only native-speaker recordings are used.');
 

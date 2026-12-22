@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput,
+  ActivityIndicator, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput,
   useWindowDimensions, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
@@ -15,6 +15,7 @@ import { useApp } from '../stores/app';
 import type { Lang, MascotState } from '../types';
 import { hasIcon, Icon, Star } from './Art';
 import { Mascot } from './Mascot';
+import { PICTURES } from './pictures';
 import { Backdrop, SceneName, useCalm } from './Scene';
 
 export function useSize() {
@@ -52,10 +53,15 @@ export function Txt({ children, size = 18, color = C.ink, body, center, lines, s
   );
 }
 
-/** Emoji keep the system font. */
-export const Emoji = ({ children, size = 40, style }: { children: string; size?: number; style?: StyleProp<TextStyle> }) => (
-  <Text allowFontScaling={false} style={[{ fontSize: size, lineHeight: size * 1.3, textAlign: 'center' }, style]}>{children}</Text>
-);
+/** A big 3D picture for the emoji when we ship one; otherwise the emoji in the system font. */
+export const Emoji = ({ children, size = 40, style }: { children: string; size?: number; style?: StyleProp<TextStyle> }) => {
+  const picture = PICTURES[children.replace(/\uFE0F/g, '')];
+  if (picture) {
+    const side = Math.round(size * 1.2);
+    return <Image source={picture} accessibilityIgnoresInvertColors style={{ width: side, height: side, alignSelf: 'center' }} resizeMode="contain" />;
+  }
+  return <Text allowFontScaling={false} style={[{ fontSize: size, lineHeight: size * 1.3, textAlign: 'center' }, style]}>{children}</Text>;
+};
 
 interface TapProps {
   onPress(): void; children: ReactNode; label?: string; style?: StyleProp<ViewStyle>; disabled?: boolean; selected?: boolean; silent?: boolean;

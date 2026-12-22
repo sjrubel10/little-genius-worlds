@@ -1,15 +1,16 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { useElapsed } from '../../src/components/learn';
-import { Bar, Button, Card, Chips, Emoji, IconButton, Loading, Screen, Tap, Txt, useLoad } from '../../src/components/ui';
-import { C, FONT, LANG_INFO } from '../../src/constants/theme';
+import { Deck, DECK_COLORS, type DeckCard } from '../../src/components/Deck';
+import { Bar, Button, Card, Chips, Emoji, Loading, Screen, Txt, useLoad } from '../../src/components/ui';
+import { C, FONT } from '../../src/constants/theme';
 import { alphabets, type LetterGroup } from '../../src/content';
 import { progressId } from '../../src/core/rules';
-import { arabicForms, isRtl } from '../../src/core/text';
+import { arabicForms } from '../../src/core/text';
 import { getRepo } from '../../src/database';
-import { play, say } from '../../src/services/audio';
+import { say, sayLetter } from '../../src/services/audio';
 import { useApp } from '../../src/stores/app';
 import { LANGS, type Child, type Lang, type Progress } from '../../src/types';
 
@@ -27,12 +28,14 @@ export default function Alphabet() {
     <Screen title={t('alphabet')}>
       {alphabets[lang].length > 1 ? <Chips items={alphabets[lang].map((g) => ({ id: g.id, label: g.title }))} value={group.id} onChange={setGroupId} /> : null}
       {saved.data?.lessonId !== lessonId ? <Loading error={saved.error} retry={saved.reload} />
-        : <Letters key={lessonId} lang={lang} group={group} child={child} lessonId={lessonId} from={saved.data.record?.lastPosition ?? 0} />}
+        : <Letters key={lessonId} lang={lang} group={group} child={child} lessonId={lessonId} from={saved.data.record?.lastPosition ?? 0}
+          onEnd={() => { const list = alphabets[lang]; setGroupId(list[(list.indexOf(group) + 1) % list.length]!.id); }} />}
     </Screen>
   );
 }
 
-function Letters({ lang, group, lessonId, from }: { lang: Lang; group: LetterGroup; child: Child; lessonId: string; from: number }) {
+/** "A a", a big picture and the word, said slowly; then the next letter on its own, and the next group after the last letter. */
+function Letters({ lang, group, lessonId, from, onEnd }: { lang: Lang; group: LetterGroup; child: Child; lessonId: string; from: number; onEnd(): void }) {
   const { t } = useTranslation();
   const uiLang = useApp((s) => s.uiLang);
   const finish = useApp((s) => s.finishLesson);
@@ -40,47 +43,43 @@ function Letters({ lang, group, lessonId, from }: { lang: Lang; group: LetterGro
   const letters = group.letters;
   const [at, setAt] = useState(Math.min(from, letters.length - 1));
   const l = letters[at]!;
+  const cards = useMemo<DeckCard[]>(() => letters.map((x, i) => {
+    const pair = /^[A-Za-z]$/.test(x.char) ? `${x.char.toUpperCase()} ${x.char.toLowerCase()}` : x.char;
+    return {
+      key: x.char,
+      label: x.char,
+      speak: () => sayLetter(x.char, x.word, lang),
+      ask: () => say(x.char, lang, 0.6),
+      tile: <Txt center size={48} color={DECK_COLORS[i % DECK_COLORS.length]} style={{ fontFamily: FONT.body[lang], fontWeight: '700' }}>{x.char}</Txt>,
+      face: (
+        <>
+          <Txt center size={110} color={C.white} style={{ fontFamily: FONT.body[lang], fontWeight: '700', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 6, textShadowOffset: { width: 0, height: 3 } }}>{pair}</Txt>
+          <View style={{ width: 190, height: 190, borderRadius: 95, backgroundColor: 'rgba(255,255,255,0.95)', alignItems: 'center', justifyContent: 'center' }}>
+            <Emoji size={124}>{x.emoji}</Emoji>
+          </View>
+          <Txt center size={42} color={C.white}>{x.word}</Txt>
+          {uiLang !== lang && lang !== 'en' ? <Txt body center size={16} color={C.white}>{x.meaning}</Txt> : null}
+        </>
+      ),
+    };
+  }), [letters, lang, uiLang]);
   const show = (i: number) => {
     setAt(i);
     // Saved at every letter, so the place is kept even when the app is closed suddenly. This does not count as done.
     void finish(lessonId, { score: 0, seconds: time.seconds(), position: i, completed: false });
     time.restart();
-    void say(`${letters[i]!.char}. ${letters[i]!.word}`, lang);
   };
-  const next = () => {
-    if (at + 1 < letters.length) return show(at + 1);
+  const end = () => {
     void finish(lessonId, { score: 100, seconds: time.seconds(), position: 0 });
     time.restart();
-    setAt(0);
+    onEnd();
   };
-  const rtl = isRtl(uiLang);
   return (
     <View style={{ gap: 16 }}>
       <Bar value={(at + 1) / letters.length} />
-      <Card color={LANG_INFO[lang].color} style={{ alignItems: 'center', gap: 2 }}>
-        <Tap label={l.char} silent onPress={() => { play('pop'); void say(l.char, lang); }}>
-          <Txt center size={104} color={LANG_INFO[lang].deep} style={{ fontFamily: FONT.body[lang], fontWeight: '700' }}>{l.char}</Txt>
-        </Tap>
-        <Txt body center size={15} color={C.soft}>{l.sound}</Txt>
-        <Emoji size={78}>{l.emoji}</Emoji>
-        <Txt center size={30}>{l.word}</Txt>
-        {uiLang !== lang && lang !== 'en' ? <Txt body center size={15} color={C.soft}>{l.meaning}</Txt> : null}
-      </Card>
-      <View style={{ flexDirection: 'row', gap: 12, justifyContent: 'center' }}>
-        <IconButton icon={rtl ? '▶️' : '◀️'} label={t('back')} disabled={at === 0} onPress={() => show(at - 1)} />
-        <Button icon="🔊" title={t('listen')} onPress={() => void say(`${l.char}. ${l.word}`, lang)} style={{ flex: 1 }} />
-        <IconButton icon={at + 1 === letters.length ? '✅' : rtl ? '◀️' : '▶️'} label={at + 1 === letters.length ? t('done') : t('next')} onPress={next} />
-      </View>
+      <Deck cards={cards} start={at} onShow={show} onEnd={end} />
       <Button kind="soft" icon="✍️" title={t('trace')} onPress={() => router.push({ pathname: '/writing/[mode]', params: { mode: 'letters', char: l.char } })} />
       {lang === 'ar' ? <Forms letter={l.char} /> : null}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingVertical: 4 }}>
-        {letters.map((x, i) => (
-          <Tap key={x.char} silent label={x.char} selected={i === at} onPress={() => show(i)}
-            style={{ width: 58, height: 64, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: i === at ? C.purple : C.white, borderWidth: 2, borderColor: C.line }}>
-            <Txt center size={25} color={i === at ? C.white : C.ink}>{x.char}</Txt>
-          </Tap>
-        ))}
-      </ScrollView>
     </View>
   );
 }

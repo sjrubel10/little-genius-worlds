@@ -1,7 +1,7 @@
 // Every main screen on one screen size: nothing may stick out sideways. Usage: node sizes.mjs 320 568
 import { run } from './run.mjs';
 const [width = 320, height = 568] = process.argv.slice(2).map(Number);
-const PATHS = ['/home', '/languages', '/languages/bn', '/languages/ar', '/alphabet/bn', '/alphabet/hi', '/languages/words', '/languages/sentences', '/languages/composition', '/numbers', '/math', '/math/addition', '/writing', '/writing/letters', '/writing/sentences', '/writing/dots', '/poems', '/poems/bn-p1', '/stories', '/stories/st-star', '/games', '/games/memory-match', '/drawing', '/rewards', '/profile/switch'];
+const PATHS = ['/home', '/languages', '/languages/bn', '/languages/ar', '/alphabet/bn', '/alphabet/hi', '/languages/words', '/languages/colors', '/languages/sentences', '/languages/composition', '/numbers', '/math', '/math/addition', '/writing', '/writing/letters', '/writing/sentences', '/writing/dots', '/poems', '/poems/bn-p1', '/stories', '/stories/st-star', '/games', '/games/memory-match', '/drawing', '/rewards', '/profile/switch'];
 await run(`sizes-${width}`, async (a, step) => {
   await step('set up', () => a.setUp({ learn: 'বাংলা' }));
   for (const p of PATHS) await step(p, async () => {

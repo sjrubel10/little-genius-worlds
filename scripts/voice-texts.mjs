@@ -31,6 +31,7 @@ export function voiceTexts(lang) {
   for (const w of v.words) add(w[3 + at]);
   for (const s of Object.values(v.sounds)) add(s[at]);
   for (const c of v.colors) add(c[2 + at]);
+  for (const list of Object.values(v.things ?? {})) for (const x of list) add(x[1 + at]);
   for (const s of v.shapes) add(s[1 + at]);
   for (const s of json('sentences').sentences[lang]) add(s.text);
   for (const p of json('poems').poems) if (p.language === lang) p.lines.forEach((l) => add(l));
