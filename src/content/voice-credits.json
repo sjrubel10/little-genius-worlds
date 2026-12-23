@@ -1,0 +1,62 @@
+{
+ "bn": {
+  "speakers": [
+   "Galpadattya (CC0)",
+   "Symoum Syfullah Priyo (CC0)",
+   "Tahmid (CC0)",
+   "Titodutta (CC0)",
+   "Yahya (CC BY-SA 4.0)"
+  ],
+  "model": "Bengali VITS voice by mobassir94 (Apache 2.0)"
+ },
+ "en": {
+  "speakers": [
+   "Arlo Barnes (CC0)",
+   "Back ache (CC BY-SA 4.0)",
+   "Flame, not lame (CC0)",
+   "Grendelkhan (CC0)",
+   "J73364 (CC BY 4.0)",
+   "Liyah26 (CC BY 4.0)",
+   "Louisalphonse28 (CC0)",
+   "Naomi Persephone Amethyst (NaomiAmethyst) (CC BY-SA 4.0)",
+   "Nattes à chat (CC BY-SA 4.0)",
+   "Sapaa (CC0)",
+   "Simplificationalizer (CC0)",
+   "Status 401 (CC0)",
+   "Vealhurl (CC BY 4.0, CC BY-SA 4.0, CC0)",
+   "VETBAITEDLV (CC BY 4.0)",
+   "Wodencafe (CC0)"
+  ],
+  "model": "Kokoro by hexgrad (Apache 2.0)"
+ },
+ "hi": {
+  "speakers": [
+   "AryamanA (CC BY-SA 4.0)",
+   "ATallSteve (CC0)",
+   "Bhuvanaalla (CC0)",
+   "Dev Jadiya (CC0)",
+   "Mauryaar (CC0)",
+   "Medhi jyoti (CC BY 4.0)",
+   "QueerEcofeminist (CC BY-SA 4.0)",
+   "SHUBHAM KR SONI (CC0)",
+   "Sriveenkat (CC BY-SA 4.0)"
+  ],
+  "model": "Kokoro by hexgrad (Apache 2.0)"
+ },
+ "ar": {
+  "speakers": [
+   "AlNatiq (CC0)",
+   "Annisa Tiara Ramadhani (CC0)",
+   "Fenakhay (CC BY-SA 4.0)",
+   "Fjmustak (CC BY-SA 4.0)",
+   "Kareem (Akbarali) (CC BY-SA 4.0)",
+   "Ov3for (CC0)",
+   "Rashed Aljahdali (CC BY 4.0)",
+   "Shahjina (CC0)",
+   "Spotless Mind1988 (CC BY-SA 4.0)",
+   "Zakaria Mimouni (CC BY-SA 4.0)",
+   "Zinou2go (CC BY-SA 3.0)"
+  ],
+  "model": null
+ }
+}

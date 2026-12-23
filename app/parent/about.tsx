@@ -5,11 +5,15 @@ import { Mascot } from '../../src/components/Mascot';
 import { Card, Screen, Txt } from '../../src/components/ui';
 import { C } from '../../src/constants/theme';
 import photoCredits from '../../src/content/photo-credits.json';
+import voiceCredits from '../../src/content/voice-credits.json';
 
 /** Licences that ask to name the authors. Shown to parents only; no links, so children cannot leave the app. */
+const LANGUAGE_NAMES: Record<string, string> = { bn: 'Bengali', en: 'English', ar: 'Arabic', hi: 'Hindi' };
 const CREDITS = [
-  'Bengali words: native speakers on Lingua Libre (Wikimedia Commons): Titodutta, Tahmid, Symoum Syfullah Priyo, Galpadattya (CC0); Yahya (CC BY-SA 4.0).',
-  'Bengali sentences: Bengali VITS voice by mobassir94 (Apache 2.0).',
+  ...Object.entries(voiceCredits as Record<string, { speakers: string[]; model: string | null }>).flatMap(([lang, c]) => [
+    ...(c.speakers.length ? [`${LANGUAGE_NAMES[lang]} words: native speakers on Lingua Libre (Wikimedia Commons): ${c.speakers.join(', ')}.`] : []),
+    ...(c.model ? [`${LANGUAGE_NAMES[lang]} sentences: ${c.model}.`] : []),
+  ]),
   'Pictures: Microsoft Fluent Emoji 3D (MIT).',
   'Photos: Wikimedia Commons, cut to a square and made smaller:',
   ...Object.entries(photoCredits).map(([id, c]) => `• ${id.replace(/-/g, ' ')}: ${c.author}, ${c.licence}`),

@@ -1,10 +1,10 @@
 /**
- * Downloads recordings of Bengali words made by native speakers for Lingua Libre (Wikimedia Commons, CC0 or CC BY-SA).
- * The list of files is in lingualibre-bn.json.
+ * Downloads recordings of words made by native speakers for Lingua Libre (Wikimedia Commons, CC0 or CC BY-SA).
+ * The list of files is in lingualibre-<lang>.json; the language is the first argument (default bn).
  *
  * Wikimedia asks automated downloads to say who is asking, so set a contact first:
  *   set VOICE_CONTACT=your-email@example.com      (PowerShell: $env:VOICE_CONTACT="...")
- *   node scripts/voices/download.mjs
+ *   node scripts/voices/download.mjs en
  *
  * It fetches one file every 5 seconds and can be stopped and started again at any time.
  * About 15 minutes for all files. Then run: node scripts/voices/build.mjs
@@ -20,8 +20,9 @@ if (/example\.(com|org)|apnar-email|your-email/i.test(contact)) {
   console.error('VOICE_CONTACT is still the sample address. Wikimedia refuses it (403): put your own e-mail or web page.');
   process.exit(1);
 }
-const list = JSON.parse(fs.readFileSync(new URL('./lingualibre-bn.json', import.meta.url), 'utf8'));
-const dir = new URL('../../voice-cache/human-bn/', import.meta.url);
+const LANG = process.argv[2] ?? 'bn';
+const list = JSON.parse(fs.readFileSync(new URL(`./lingualibre-${LANG}.json`, import.meta.url), 'utf8'));
+const dir = new URL(`../../voice-cache/human-${LANG}/`, import.meta.url);
 fs.mkdirSync(dir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const headers = { 'User-Agent': `LittleGeniusWorld-voice-build/1.0 (${contact})` };

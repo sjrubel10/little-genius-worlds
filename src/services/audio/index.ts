@@ -1,9 +1,10 @@
 /**
  * Short effects and recorded speech use expo-audio. The device's own voice is only used for texts
- * without a recording (Arabic, and content downloaded later).
+ * without a recording (English, Arabic, Hindi, some Bengali texts, and content downloaded later).
  */
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
+import { Platform } from 'react-native';
 import { speechLocale } from '../../core/text';
 import type { Lang } from '../../types';
 import { voices } from './voices';
@@ -46,19 +47,37 @@ export function play(name: Sound) {
 let missing: (lang: Lang) => void = () => undefined;
 export const onVoiceMissing = (cb: typeof missing) => { missing = cb; };
 
-const known = new Map<Lang, boolean>();
-async function hasVoice(lang: Lang) {
-  if (known.get(lang)) return true;
-  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
-  // An empty list means "unknown" on some devices, so the engine is still given a chance.
-  const iso3: Record<Lang, string> = { bn: 'ben', en: 'eng', ar: 'ara', hi: 'hin' };
-  const ok = voices.length === 0 || voices.some((v) => {
-    const code = v.language.toLowerCase();
-    return code.startsWith(lang) || code.startsWith(iso3[lang]);
-  });
-  known.set(lang, ok);
-  return ok;
+const iso3: Record<Lang, string> = { bn: 'ben', en: 'eng', ar: 'ara', hi: 'hin' };
+const speaks = (v: Speech.Voice, lang: Lang) => {
+  const code = v.language.toLowerCase().replace('_', '-');
+  return code === lang || code.startsWith(`${lang}-`) || code.startsWith(iso3[lang]);
+};
+/** Prefers a voice in the app's own region, then one that works without internet. */
+export function pickVoice(all: Speech.Voice[], lang: Lang): Speech.Voice | undefined {
+  const region = speechLocale[lang].toLowerCase();
+  const score = (v: Speech.Voice) =>
+    (v.language.toLowerCase().replace('_', '-') === region ? 4 : 0) +
+    (/network/i.test(v.identifier) ? 0 : 2) +
+    (v.quality === Speech.VoiceQuality.Enhanced ? 1 : 0);
+  return all.filter((v) => speaks(v, lang)).sort((a, b) => score(b) - score(a))[0];
 }
+
+const known = new Map<Lang, { ok: boolean; voice?: string }>();
+async function voiceFor(lang: Lang) {
+  const seen = known.get(lang);
+  if (seen?.ok) return seen;
+  const all = await Speech.getAvailableVoicesAsync().catch(() => []);
+  const voice = pickVoice(all, lang)?.identifier;
+  // An empty list means "unknown" on some devices, so the engine is still given a chance.
+  const found = { ok: all.length === 0 || voice !== undefined, voice };
+  known.set(lang, found);
+  return found;
+}
+/**
+ * Android's engine reads only a bare language ("hi"); a full tag like "hi-IN" is thrown away and the
+ * phone's own language is used, which cannot read Hindi or Arabic letters and stays silent.
+ */
+const engineLanguage = (lang: Lang) => (Platform.OS === 'android' ? lang : speechLocale[lang]);
 
 /** A little brighter than the device's adult voice, but not so high that the words become unclear. */
 const PITCH = 1.1;
@@ -116,14 +135,15 @@ export async function say(text: string, lang: Lang, rate = 0.85): Promise<boolea
       return false;
     }
   }
-  if (!(await hasVoice(lang))) {
+  const found = await voiceFor(lang);
+  if (!found.ok) {
     missing(lang);
     return false;
   }
   if (mine !== turn) return false;
   return new Promise((resolve) => {
     Speech.speak(text, {
-      language: speechLocale[lang], rate, pitch: PITCH,
+      language: engineLanguage(lang), voice: found.voice, rate, pitch: PITCH,
       onDone: () => resolve(mine === turn),
       onStopped: () => resolve(false),
       onError: () => resolve(false),
